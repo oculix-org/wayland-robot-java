@@ -11,13 +11,11 @@ import java.io.Closeable;
  * existing code paths can switch with minimal change. Acquire an instance via
  * {@link RobotFactory#create()}.
  *
- * <p>An instance holds a session with the underlying Wayland compositor —
- * {@code xdg-desktop-portal} {@code RemoteDesktop} today, {@code libei} planned —
- * and must be closed when no longer needed.
+ * <p>An instance holds a session with the underlying Wayland compositor and must
+ * be closed when no longer needed.
  *
- * <p>The first instantiation on a given desktop will trigger a one-time user
- * consent dialog (the portal popup). Subsequent calls within the same desktop
- * session reuse the granted handle.
+ * <p>{@link MutterRobot} shows no dialog. {@link PortalRobot} triggers the portal's
+ * consent dialog on first use.
  *
  * @see RobotFactory
  */
@@ -59,6 +57,95 @@ public interface WaylandRobot extends Closeable {
      * Release a keyboard key by AWT {@code java.awt.event.KeyEvent.VK_*} code.
      */
     void keyRelease(int keycode);
+
+    /**
+     * Capture part of the screen, like {@code java.awt.Robot#createScreenCapture}.
+     *
+     * <p>The first call may trigger the portal consent dialog if the session has
+     * not been granted a screen yet, and waits for the first frame.
+     *
+     * @param area the area to capture, in screen pixels; clipped to the screen
+     * @return a new image of the area
+     * @throws UnsupportedOperationException if this implementation cannot read
+     *     the screen (the default)
+     * @throws WaylandRobotException if the capture fails
+     */
+    default java.awt.image.BufferedImage createScreenCapture(java.awt.Rectangle area) {
+        throw new UnsupportedOperationException("This robot cannot read the screen");
+    }
+
+    /**
+     * Lists the open windows of the session. The same call works on every
+     * desktop; an engine that cannot see the windows returns an empty list.
+     *
+     * @return the windows, with title, application id, state and position
+     */
+    default java.util.List<DesktopWaylandWindow> windows() {
+        return java.util.List.of();
+    }
+
+    /**
+     * Brings a window to the front and gives it the focus.
+     *
+     * @param id a window id from {@link #windows()}
+     * @return {@code false} if no such window is open, or this desktop does not allow it
+     */
+    default boolean activate(long id) {
+        return false;
+    }
+
+    /**
+     * Asks a window to close, as its close button would.
+     *
+     * @param id a window id from {@link #windows()}
+     * @return {@code false} if no such window is open, or this desktop does not allow it
+     */
+    default boolean closeWindow(long id) {
+        return false;
+    }
+
+    /**
+     * Minimizes a window.
+     *
+     * @param id a window id from {@link #windows()}
+     * @return {@code false} if no such window is open, or this desktop does not allow it
+     */
+    default boolean minimize(long id) {
+        return false;
+    }
+
+    /**
+     * Maximizes a window.
+     *
+     * @param id a window id from {@link #windows()}
+     * @return {@code false} if no such window is open, or this desktop does not allow it
+     */
+    default boolean maximize(long id) {
+        return false;
+    }
+
+    /**
+     * Returns a window to its normal state and gives it the focus.
+     *
+     * @param id a window id from {@link #windows()}
+     * @return {@code false} if no such window is open, or this desktop does not allow it
+     */
+    default boolean restore(long id) {
+        return false;
+    }
+
+    /**
+     * Captures one window. Depending on the desktop, this is the window's own
+     * content even when it is covered, or the part of the screen it occupies.
+     *
+     * @param id a window id from {@link #windows()}
+     * @return the window's image
+     * @throws UnsupportedOperationException if this desktop cannot capture windows (the default)
+     * @throws WaylandRobotException if no such window is open, or the capture fails
+     */
+    default java.awt.image.BufferedImage captureWindow(long id) {
+        throw new UnsupportedOperationException("This robot cannot capture a window");
+    }
 
     /**
      * Sleep the current thread for the given number of milliseconds.
