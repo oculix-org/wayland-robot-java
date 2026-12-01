@@ -1,0 +1,2597 @@
+[06:         wl_seat] name: seat0
+[06:         wl_seat] capabilities: pointer keyboard 
+[10:    xdg_toplevel] configure: width: 0; height: 0
+[09:     xdg_surface] configure: serial: 3249
+[14:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[14:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[14:     wl_keyboard] enter: serial: 3251; surface: 3
+[14:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[11:  wl_data_device] selection: (cleared)
+[10:    xdg_toplevel] configure: width: 640; height: 480
+                      activated 
+[09:     xdg_surface] configure: serial: 3254
+[06:         wl_seat] capabilities: pointer keyboard touch 
+[12:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[12:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[12:     wl_keyboard] enter: serial: 3255; surface: 3
+[12:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[06:         wl_seat] capabilities: pointer keyboard 
+[19:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[19:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[19:     wl_keyboard] enter: serial: 3256; surface: 3
+[19:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[06:         wl_seat] capabilities: pointer keyboard touch 
+[21:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[21:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[21:     wl_keyboard] enter: serial: 3258; surface: 3
+[21:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[06:         wl_seat] capabilities: pointer keyboard 
+[24:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[24:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[24:     wl_keyboard] enter: serial: 3259; surface: 3
+[24:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[06:         wl_seat] capabilities: pointer keyboard touch 
+[26:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[26:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[26:     wl_keyboard] enter: serial: 3260; surface: 3
+[26:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[06:         wl_seat] capabilities: pointer keyboard 
+[29:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[29:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[29:     wl_keyboard] enter: serial: 3261; surface: 3
+[29:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[06:         wl_seat] capabilities: pointer keyboard touch 
+[31:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[31:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[31:     wl_keyboard] enter: serial: 3262; surface: 3
+[31:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[06:         wl_seat] capabilities: pointer keyboard 
+[34:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[34:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[34:     wl_keyboard] enter: serial: 3263; surface: 3
+[34:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[06:         wl_seat] capabilities: pointer keyboard touch 
+[36:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[36:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[36:     wl_keyboard] enter: serial: 3264; surface: 3
+[36:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[06:         wl_seat] capabilities: pointer keyboard 
+[39:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[39:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[39:     wl_keyboard] enter: serial: 3266; surface: 3
+[39:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[39:     wl_keyboard] leave: serial: 3269; surface: 3
+[36:     wl_keyboard] leave: serial: 3269; surface: 3
+[34:     wl_keyboard] leave: serial: 3269; surface: 3
+[31:     wl_keyboard] leave: serial: 3269; surface: 3
+[29:     wl_keyboard] leave: serial: 3269; surface: 3
+[26:     wl_keyboard] leave: serial: 3269; surface: 3
+[24:     wl_keyboard] leave: serial: 3269; surface: 3
+[21:     wl_keyboard] leave: serial: 3269; surface: 3
+[19:     wl_keyboard] leave: serial: 3269; surface: 3
+[12:     wl_keyboard] leave: serial: 3269; surface: 3
+[14:     wl_keyboard] leave: serial: 3269; surface: 3
+[10:    xdg_toplevel] configure: width: 640; height: 480
+[09:     xdg_surface] configure: serial: 3271
+[06:         wl_seat] capabilities: pointer keyboard touch 
+[40:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[40:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[40:     wl_keyboard] enter: serial: 3278; surface: 3
+[39:     wl_keyboard] enter: serial: 3278; surface: 3
+[36:     wl_keyboard] enter: serial: 3278; surface: 3
+[34:     wl_keyboard] enter: serial: 3278; surface: 3
+[31:     wl_keyboard] enter: serial: 3278; surface: 3
+[29:     wl_keyboard] enter: serial: 3278; surface: 3
+[26:     wl_keyboard] enter: serial: 3278; surface: 3
+[24:     wl_keyboard] enter: serial: 3278; surface: 3
+[21:     wl_keyboard] enter: serial: 3278; surface: 3
+[19:     wl_keyboard] enter: serial: 3278; surface: 3
+[12:     wl_keyboard] enter: serial: 3278; surface: 3
+[14:     wl_keyboard] enter: serial: 3278; surface: 3
+[40:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[39:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[36:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[34:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[31:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[29:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[26:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[24:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[21:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[19:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[12:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[14:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 
+[11:  wl_data_device] selection: (cleared)
+[10:    xdg_toplevel] configure: width: 640; height: 480
+                      activated 
+[09:     xdg_surface] configure: serial: 3280
+[16:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[38:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[35:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[33:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[30:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[28:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[25:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[23:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[20:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[18:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[15:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[13:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3282; time: 13538655; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3283; time: 13538658; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3284; time: 13538823; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3285; time: 13538825; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13538928; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3286; time: 13539034; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3287; time: 13539038; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3288; time: 13539157; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3289; time: 13539158; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[38:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[35:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[33:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[30:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[28:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[25:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[23:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[20:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[18:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[15:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[13:      wl_pointer] motion: time: 13539264; x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3290; time: 13539387; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3291; time: 13539389; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3292; time: 13539500; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3293; time: 13539504; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13539628; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3294; time: 13539757; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3295; time: 13539758; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3296; time: 13539866; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3297; time: 13539873; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[38:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[35:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[33:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[30:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[28:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[25:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[23:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[20:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[18:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[15:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[13:      wl_pointer] motion: time: 13539979; x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3298; time: 13540106; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3299; time: 13540108; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3300; time: 13540220; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3301; time: 13540225; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13540334; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3302; time: 13540476; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3303; time: 13540478; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3304; time: 13540580; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3305; time: 13540586; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[38:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[35:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[33:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[30:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[28:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[25:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[23:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[20:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[18:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[15:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[13:      wl_pointer] motion: time: 13540695; x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3306; time: 13540833; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3307; time: 13540837; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3308; time: 13540968; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3309; time: 13540970; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13541076; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3310; time: 13541181; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3311; time: 13541185; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3312; time: 13541332; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3313; time: 13541333; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[38:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[35:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[33:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[30:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[28:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[25:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[23:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[20:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[18:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[15:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[13:      wl_pointer] motion: time: 13541438; x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3314; time: 13541577; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3315; time: 13541581; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3316; time: 13541692; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3317; time: 13541699; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13541809; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3318; time: 13541915; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3319; time: 13541919; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3320; time: 13542040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3321; time: 13542048; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[38:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[35:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[33:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[30:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[28:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[25:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[23:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[20:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[18:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[15:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[13:      wl_pointer] motion: time: 13542169; x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3322; time: 13542270; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3323; time: 13542273; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3324; time: 13542378; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3325; time: 13542383; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13542486; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3326; time: 13542612; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3327; time: 13542613; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3328; time: 13542719; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3329; time: 13542724; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[38:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[35:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[33:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[30:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[28:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[25:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[23:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[20:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[18:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[15:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[13:      wl_pointer] motion: time: 13542830; x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3330; time: 13542935; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3331; time: 13542937; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3332; time: 13543040; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3333; time: 13543042; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13543145; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3334; time: 13543274; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3335; time: 13543276; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3336; time: 13543389; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3337; time: 13543391; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[38:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[35:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[33:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[30:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[28:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[25:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[23:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[20:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[18:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[15:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[13:      wl_pointer] motion: time: 13543525; x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3338; time: 13543641; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3339; time: 13543646; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3340; time: 13543751; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3341; time: 13543754; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13543861; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3342; time: 13543973; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3343; time: 13543981; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3344; time: 13544084; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3345; time: 13544087; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[38:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[35:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[33:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[30:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[28:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[25:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[23:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[20:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[18:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[15:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[13:      wl_pointer] motion: time: 13544195; x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3346; time: 13544319; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3347; time: 13544324; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3348; time: 13544433; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3349; time: 13544437; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13544547; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3350; time: 13544655; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3351; time: 13544665; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3352; time: 13544796; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3353; time: 13544797; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[38:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[35:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[33:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[30:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[28:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[25:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[23:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[20:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[18:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[15:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[13:      wl_pointer] motion: time: 13544903; x, y: 300.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3354; time: 13545007; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3355; time: 13545012; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3356; time: 13545134; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3357; time: 13545136; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[16:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[38:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[35:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[33:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[30:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[28:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[25:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[23:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[20:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[18:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[15:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[13:      wl_pointer] motion: time: 13545274; x, y: 340.000000, 263.000000
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[38:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[35:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[33:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[30:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[28:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[25:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[23:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[20:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[18:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[15:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[13:      wl_pointer] button: serial: 3358; time: 13545406; button: 272 (left), state: 1 (pressed)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[16:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[38:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[35:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[33:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[30:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[28:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[25:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[23:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[20:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[18:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[15:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[13:      wl_pointer] button: serial: 3359; time: 13545410; button: 272 (left), state: 0 (released)
+[16:      wl_pointer] frame
+[38:      wl_pointer] frame
+[35:      wl_pointer] frame
+[33:      wl_pointer] frame
+[30:      wl_pointer] frame
+[28:      wl_pointer] frame
+[25:      wl_pointer] frame
+[23:      wl_pointer] frame
+[20:      wl_pointer] frame
+[18:      wl_pointer] frame
+[15:      wl_pointer] frame
+[13:      wl_pointer] frame
+[40:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[39:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[36:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[34:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[31:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[29:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[26:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[24:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[21:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[19:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[12:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[14:     wl_keyboard] key: serial: 3360; time: 13545516; key: 38; state: 1 (pressed)
+                      sym: a            (97), utf8: 'a'
+[40:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[39:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[36:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[34:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[31:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[29:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[26:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[24:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[21:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[19:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[12:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[14:     wl_keyboard] key: serial: 3361; time: 13545521; key: 38; state: 0 (released)
+                      sym: a            (97), utf8: ''
+[06:         wl_seat] capabilities: pointer keyboard 
+[41:      wl_pointer] enter: serial: 3281; surface: 3, x, y: 340.000000, 263.000000
+[41:      wl_pointer] frame
+[43:     wl_keyboard] repeat_info: rate: 25 keys/sec; delay: 600 ms
+[43:     wl_keyboard] keymap: format: 1 (xkb v1), size: 64756
+[43:     wl_keyboard] enter: serial: 3362; surface: 3
+[43:     wl_keyboard] modifiers: serial: 0; group: 16
+                      depressed: 00000000
+                      latched: 00000000
+                      locked: 00000010: Mod2 

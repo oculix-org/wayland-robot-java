@@ -1,0 +1,295 @@
+step,iteration,ms,detail
+open,1,2961.253,
+open,2,191.300,
+open,3,143.917,
+open,4,311.484,
+open,5,283.345,
+capture,1,45.875,attempt 1 fill=0.000
+capture,1,51.997,attempt 2 fill=0.000
+capture,1,43.330,attempt 3 fill=0.000
+capture,1,52.430,attempt 4 fill=0.000
+capture,1,56.046,attempt 5 fill=0.000
+capture,1,51.951,attempt 6 fill=0.000
+capture,1,48.772,attempt 7 fill=0.000
+capture,1,72.362,attempt 8 fill=0.000
+capture,1,51.683,attempt 9 fill=1.000
+fresh,1,498.554,#2B00FF attempts=9 fill=1.000 pass
+capture,2,72.293,attempt 1 fill=0.000
+capture,2,58.684,attempt 2 fill=0.000
+capture,2,46.394,attempt 3 fill=0.000
+capture,2,45.759,attempt 4 fill=0.000
+capture,2,53.381,attempt 5 fill=0.000
+capture,2,30.297,attempt 6 fill=0.000
+capture,2,42.047,attempt 7 fill=0.000
+capture,2,63.503,attempt 8 fill=0.000
+capture,2,52.346,attempt 9 fill=1.000
+fresh,2,472.636,#8AFF00 attempts=9 fill=1.000 pass
+capture,3,46.596,attempt 1 fill=0.000
+capture,3,47.834,attempt 2 fill=0.000
+capture,3,66.639,attempt 3 fill=0.000
+capture,3,57.161,attempt 4 fill=0.000
+capture,3,52.036,attempt 5 fill=0.000
+capture,3,72.494,attempt 6 fill=0.000
+capture,3,69.892,attempt 7 fill=0.000
+capture,3,158.677,attempt 8 fill=0.000
+capture,3,48.155,attempt 9 fill=1.000
+fresh,3,632.456,#0040FF attempts=9 fill=1.000 pass
+capture,4,96.580,attempt 1 fill=0.000
+capture,4,92.118,attempt 2 fill=0.000
+capture,4,91.398,attempt 3 fill=0.000
+capture,4,60.268,attempt 4 fill=0.000
+capture,4,63.858,attempt 5 fill=1.000
+fresh,4,421.706,#F4FF00 attempts=5 fill=1.000 pass
+capture,5,103.362,attempt 1 fill=0.000
+capture,5,148.735,attempt 2 fill=0.000
+capture,5,168.025,attempt 3 fill=0.000
+capture,5,131.169,attempt 4 fill=1.000
+fresh,5,557.268,#00AAFF attempts=4 fill=1.000 pass
+capture,6,155.813,attempt 1 fill=0.000
+capture,6,111.927,attempt 2 fill=0.000
+capture,6,144.889,attempt 3 fill=1.000
+fresh,6,433.470,#FFA000 attempts=3 fill=1.000 pass
+capture,7,121.508,attempt 1 fill=0.000
+capture,7,92.186,attempt 2 fill=0.000
+capture,7,114.750,attempt 3 fill=0.000
+capture,7,137.283,attempt 4 fill=0.000
+capture,7,65.231,attempt 5 fill=1.000
+fresh,7,533.645,#00FFEA attempts=5 fill=1.000 pass
+capture,8,63.092,attempt 1 fill=0.000
+capture,8,50.617,attempt 2 fill=0.000
+capture,8,52.761,attempt 3 fill=0.000
+capture,8,53.811,attempt 4 fill=0.000
+capture,8,39.347,attempt 5 fill=1.000
+fresh,8,262.745,#FF3500 attempts=5 fill=1.000 pass
+capture,9,150.873,attempt 1 fill=0.000
+capture,9,91.103,attempt 2 fill=0.000
+capture,9,35.740,attempt 3 fill=0.000
+capture,9,50.542,attempt 4 fill=0.000
+capture,9,62.130,attempt 5 fill=0.000
+capture,9,56.300,attempt 6 fill=0.000
+capture,9,60.728,attempt 7 fill=1.000
+fresh,9,517.194,#00FF80 attempts=7 fill=1.000 pass
+capture,10,110.536,attempt 1 fill=0.000
+capture,10,113.662,attempt 2 fill=0.000
+capture,10,87.006,attempt 3 fill=0.000
+capture,10,50.229,attempt 4 fill=0.000
+capture,10,77.842,attempt 5 fill=0.000
+capture,10,42.480,attempt 6 fill=0.000
+capture,10,33.888,attempt 7 fill=0.000
+capture,10,47.837,attempt 8 fill=0.000
+capture,10,116.603,attempt 9 fill=0.000
+capture,10,84.966,attempt 10 fill=1.000
+fresh,10,774.240,#FF0035 attempts=10 fill=1.000 pass
+capture,11,258.404,attempt 1 fill=0.000
+capture,11,52.935,attempt 2 fill=0.000
+capture,11,37.017,attempt 3 fill=0.000
+capture,11,37.204,attempt 4 fill=0.000
+capture,11,77.206,attempt 5 fill=0.000
+capture,11,98.945,attempt 6 fill=0.000
+capture,11,86.952,attempt 7 fill=0.000
+capture,11,109.423,attempt 8 fill=0.000
+capture,11,48.203,attempt 9 fill=1.000
+fresh,11,824.138,#00FF16 attempts=9 fill=1.000 pass
+capture,12,31.521,attempt 1 fill=0.000
+capture,12,39.593,attempt 2 fill=0.000
+capture,12,27.973,attempt 3 fill=0.000
+capture,12,50.205,attempt 4 fill=0.000
+capture,12,130.376,attempt 5 fill=0.000
+capture,12,91.878,attempt 6 fill=0.000
+capture,12,147.730,attempt 7 fill=0.000
+capture,12,109.770,attempt 8 fill=0.000
+capture,12,117.761,attempt 9 fill=1.000
+fresh,12,754.659,#6000FF attempts=9 fill=1.000 pass
+capture,13,120.032,attempt 1 fill=0.000
+capture,13,69.658,attempt 2 fill=0.000
+capture,13,50.306,attempt 3 fill=0.000
+capture,13,33.603,attempt 4 fill=1.000
+fresh,13,277.018,#54FF00 attempts=4 fill=1.000 pass
+capture,14,34.426,attempt 1 fill=0.000
+capture,14,59.993,attempt 2 fill=0.000
+capture,14,69.158,attempt 3 fill=0.000
+capture,14,78.592,attempt 4 fill=0.000
+capture,14,38.856,attempt 5 fill=0.000
+capture,14,38.316,attempt 6 fill=0.000
+capture,14,37.211,attempt 7 fill=1.000
+fresh,14,367.900,#000AFF attempts=7 fill=1.000 pass
+capture,15,76.178,attempt 1 fill=0.000
+capture,15,32.817,attempt 2 fill=0.000
+capture,15,24.974,attempt 3 fill=0.000
+capture,15,24.210,attempt 4 fill=0.000
+capture,15,26.939,attempt 5 fill=0.000
+capture,15,30.246,attempt 6 fill=0.000
+capture,15,33.061,attempt 7 fill=0.000
+capture,15,45.808,attempt 8 fill=0.000
+capture,15,53.653,attempt 9 fill=0.000
+capture,15,64.178,attempt 10 fill=1.000
+fresh,15,424.789,#BFFF00 attempts=10 fill=1.000 pass
+capture,16,46.792,attempt 1 fill=0.000
+capture,16,19.786,attempt 2 fill=0.000
+capture,16,20.867,attempt 3 fill=0.000
+capture,16,20.164,attempt 4 fill=0.000
+capture,16,21.271,attempt 5 fill=0.000
+capture,16,20.228,attempt 6 fill=0.000
+capture,16,19.946,attempt 7 fill=0.000
+capture,16,30.629,attempt 8 fill=0.000
+capture,16,23.256,attempt 9 fill=0.000
+capture,16,20.646,attempt 10 fill=0.000
+capture,16,20.340,attempt 11 fill=0.000
+capture,16,20.027,attempt 12 fill=0.000
+capture,16,26.511,attempt 13 fill=0.000
+capture,16,28.060,attempt 14 fill=0.000
+capture,16,21.266,attempt 15 fill=0.000
+capture,16,22.558,attempt 16 fill=0.000
+capture,16,21.162,attempt 17 fill=0.000
+capture,16,26.434,attempt 18 fill=1.000
+fresh,16,444.076,#0074FF attempts=18 fill=1.000 pass
+capture,17,25.534,attempt 1 fill=0.000
+capture,17,20.110,attempt 2 fill=0.000
+capture,17,29.525,attempt 3 fill=0.000
+capture,17,26.033,attempt 4 fill=0.000
+capture,17,22.020,attempt 5 fill=0.000
+capture,17,31.089,attempt 6 fill=0.000
+capture,17,22.650,attempt 7 fill=0.000
+capture,17,20.030,attempt 8 fill=0.000
+capture,17,20.377,attempt 9 fill=0.000
+capture,17,20.545,attempt 10 fill=0.000
+capture,17,20.325,attempt 11 fill=0.000
+capture,17,19.948,attempt 12 fill=0.000
+capture,17,19.928,attempt 13 fill=0.000
+capture,17,19.840,attempt 14 fill=0.000
+capture,17,20.158,attempt 15 fill=0.000
+capture,17,21.664,attempt 16 fill=0.000
+capture,17,29.606,attempt 17 fill=0.000
+capture,17,25.990,attempt 18 fill=0.000
+capture,17,21.605,attempt 19 fill=0.000
+capture,17,20.136,attempt 20 fill=0.000
+capture,17,21.106,attempt 21 fill=1.000
+fresh,17,492.147,#FFD500 attempts=21 fill=1.000 pass
+capture,18,26.153,attempt 1 fill=0.000
+capture,18,22.565,attempt 2 fill=0.000
+capture,18,19.783,attempt 3 fill=0.000
+capture,18,21.229,attempt 4 fill=0.000
+capture,18,20.177,attempt 5 fill=0.000
+capture,18,26.022,attempt 6 fill=0.000
+capture,18,28.152,attempt 7 fill=0.000
+capture,18,25.902,attempt 8 fill=0.000
+capture,18,22.528,attempt 9 fill=0.000
+capture,18,20.979,attempt 10 fill=0.000
+capture,18,20.175,attempt 11 fill=0.000
+capture,18,20.944,attempt 12 fill=0.000
+capture,18,20.890,attempt 13 fill=0.000
+capture,18,20.070,attempt 14 fill=0.000
+capture,18,19.863,attempt 15 fill=0.000
+capture,18,20.292,attempt 16 fill=0.000
+capture,18,19.998,attempt 17 fill=0.000
+capture,18,20.506,attempt 18 fill=0.000
+capture,18,22.959,attempt 19 fill=0.000
+capture,18,21.000,attempt 20 fill=0.000
+capture,18,24.589,attempt 21 fill=0.000
+capture,18,30.944,attempt 22 fill=1.000
+fresh,18,525.577,#00DEFF attempts=22 fill=1.000 pass
+capture,19,20.200,attempt 1 fill=0.000
+capture,19,20.352,attempt 2 fill=0.000
+capture,19,21.576,attempt 3 fill=0.000
+capture,19,21.557,attempt 4 fill=0.000
+capture,19,21.666,attempt 5 fill=0.000
+capture,19,33.590,attempt 6 fill=0.000
+capture,19,22.448,attempt 7 fill=0.000
+capture,19,21.174,attempt 8 fill=0.000
+capture,19,20.322,attempt 9 fill=0.000
+capture,19,20.579,attempt 10 fill=0.000
+capture,19,20.011,attempt 11 fill=0.000
+capture,19,20.198,attempt 12 fill=0.000
+capture,19,19.869,attempt 13 fill=0.000
+capture,19,19.923,attempt 14 fill=0.000
+capture,19,20.042,attempt 15 fill=0.000
+capture,19,25.290,attempt 16 fill=0.000
+capture,19,20.299,attempt 17 fill=0.000
+capture,19,20.312,attempt 18 fill=0.000
+capture,19,21.104,attempt 19 fill=0.000
+capture,19,20.239,attempt 20 fill=0.000
+capture,19,20.683,attempt 21 fill=0.000
+capture,19,20.031,attempt 22 fill=1.000
+fresh,19,485.613,#FF6B00 attempts=22 fill=1.000 pass
+capture,20,20.341,attempt 1 fill=0.000
+capture,20,20.048,attempt 2 fill=0.000
+capture,20,20.193,attempt 3 fill=0.000
+capture,20,29.117,attempt 4 fill=0.000
+capture,20,23.679,attempt 5 fill=0.000
+capture,20,23.221,attempt 6 fill=0.000
+capture,20,19.832,attempt 7 fill=0.000
+capture,20,19.816,attempt 8 fill=0.000
+capture,20,20.380,attempt 9 fill=0.000
+capture,20,21.720,attempt 10 fill=0.000
+capture,20,21.213,attempt 11 fill=0.000
+capture,20,20.999,attempt 12 fill=0.000
+capture,20,21.246,attempt 13 fill=0.000
+capture,20,23.002,attempt 14 fill=0.000
+capture,20,31.872,attempt 15 fill=0.000
+capture,20,23.627,attempt 16 fill=0.000
+capture,20,25.612,attempt 17 fill=0.000
+capture,20,21.624,attempt 18 fill=0.000
+capture,20,33.411,attempt 19 fill=0.000
+capture,20,21.008,attempt 20 fill=0.000
+capture,20,32.068,attempt 21 fill=1.000
+fresh,20,509.714,#00FFB5 attempts=21 fill=1.000 pass
+move,1,15.580,620,400
+click,1,10.822,
+key,1,62.858,a
+move,2,6.572,660,400
+click,2,7.131,
+key,2,16.920,a
+move,3,7.148,620,400
+click,3,20.717,
+key,3,12.676,a
+move,4,17.754,660,400
+click,4,27.438,
+key,4,11.944,a
+move,5,4.900,620,400
+click,5,25.636,
+key,5,13.952,a
+move,6,7.876,660,400
+click,6,20.316,
+key,6,12.903,a
+move,7,6.802,620,400
+click,7,36.353,
+key,7,31.683,a
+move,8,3.331,660,400
+click,8,6.875,
+key,8,37.770,a
+move,9,8.852,620,400
+click,9,38.658,
+key,9,14.526,a
+move,10,8.140,660,400
+click,10,10.445,
+key,10,27.945,a
+move,11,12.828,620,400
+click,11,5.685,
+key,11,8.676,a
+move,12,2.396,660,400
+click,12,20.933,
+key,12,10.821,a
+move,13,5.920,620,400
+click,13,5.456,
+key,13,4.404,a
+move,14,2.296,660,400
+click,14,29.482,
+key,14,10.068,a
+move,15,21.280,620,400
+click,15,19.255,
+key,15,4.688,a
+move,16,8.676,660,400
+click,16,13.502,
+key,16,5.065,a
+move,17,9.772,620,400
+click,17,21.548,
+key,17,13.753,a
+move,18,8.544,660,400
+click,18,11.871,
+key,18,24.216,a
+move,19,7.270,620,400
+click,19,7.690,
+key,19,18.501,a
+move,20,22.044,660,400
+click,20,32.711,
+key,20,11.274,a

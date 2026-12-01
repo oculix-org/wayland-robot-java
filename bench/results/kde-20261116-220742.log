@@ -1,0 +1,45 @@
+== Environment ==
+date       = 2026-11-16T22:07:50.352031625+01:00
+os         = KDE neon User Edition
+kernel     = 7.0.0-38-generic
+desktop    = KDE
+session    = wayland
+compositor = kwin 6.8.1 | plasmashell 6.8.1
+java       = OpenJDK 64-Bit Server VM 21.0.13.0.3
+cpu        = Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz, 2 threads
+memory     = 3.8 GiB
+screen     = 1280x800
+library    = 1.0.0
+plan       = opens=5, warmup=3, runs=20
+capture    = test pattern 200x200 (Swing units), new colour per run, pass when >= 90 % of the inner square is within +/-12 per RGB channel within 3000 ms; captures back to back, no pause
+input      = move, left click, key A, 100 ms between actions, at the centre of the screen
+
+== Opening the engine 5 times ==
+open 1 = 2961 ms
+open 2 = 191 ms
+open 3 = 144 ms
+open 4 = 311 ms
+open 5 = 283 ms
+
+== Measurements with one engine (PortalRobot) ==
+calibration = inner square checked at 84,84 112x112 (capture pixels)
+
+== Summary (ms) ==
+step        n      min   median      p90      max     mean   stddev
+open        5    143.9    283.3   2961.3   2961.3    778.3   1222.2
+capture   209     19.8     31.1    109.4    258.4     47.6     37.5
+fresh      20    262.7    492.1    754.7    824.1    510.5    146.9
+move       20      2.3      7.9     17.8     22.0      9.4      5.7
+click      20      5.5     19.3     32.7     38.7     18.6     10.5
+key        20      4.4     12.9     31.7     62.9     17.7     13.8
+
+capture = time of one createScreenCapture call (every attempt)
+fresh   = colour change requested on the EDT -> first capture showing it
+captures passed = 20/20
+clicks sent     = 20, keys sent = 20 (received: counted from wev by bench-probe.sh)
+done
+
+== Received by wev ==
+clicks received = 20/20
+keys received   = 20/20
+VERDICT         = PASS (all captures, clicks and keys)
