@@ -1,5 +1,6 @@
 package org.oculix.wayland.robot;
 
+import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -20,6 +21,10 @@ import java.util.List;
  * <p>COSMIC offers these protocols to programs that are not sandboxed. The robot
  * talks to the compositor over its Wayland socket, in Java: no native library is
  * shipped. One instance works with the first output.
+ *
+ * <p>One unit for everything: the pixels of the output's current mode. A capture
+ * has that size, and {@link #mouseMove} takes a position in it, so that a point
+ * found in a capture is the point to click, whatever the display scale.
  */
 public final class CosmicRobot implements WaylandRobot {
 
@@ -35,8 +40,11 @@ public final class CosmicRobot implements WaylandRobot {
     };
 
     private static final int OUTPUT_EVENT_MODE = 1;
-    private static final int OUTPUT_EVENT_SCALE = 3;
     private static final int MODE_CURRENT = 0x1;
+    // zxdg_output_manager_v1 / zxdg_output_v1
+    private static final String XDG_OUTPUT_MANAGER = "zxdg_output_manager_v1";
+    private static final int XDG_MANAGER_GET_XDG_OUTPUT = 1;
+    private static final int XDG_OUTPUT_LOGICAL_SIZE = 1;
 
     private final WaylandConnection wayland;
     private final VirtualKeyboard keyboard;
@@ -45,6 +53,12 @@ public final class CosmicRobot implements WaylandRobot {
     private final UinputPointer pointer;
     private final int width;
     private final int height;
+    /**
+     * The output's size in the compositor's logical coordinates, the unit it places
+     * windows in; 0 until known. Kept up to date by the compositor: it changes when
+     * the user changes the display scale.
+     */
+    private final int[] logical = new int[2];
     private boolean closed;
 
     /**
@@ -69,8 +83,7 @@ public final class CosmicRobot implements WaylandRobot {
             }
             int seat = wayland.bind("wl_seat", 1);
             int output = wayland.bind("wl_output", 2);
-            int[] mode = new int[3];   // width, height, scale
-            mode[2] = 1;
+            int[] mode = new int[2];   // width, height
             wayland.on(output, m -> {
                 if (m.opcode == OUTPUT_EVENT_MODE) {
                     int flags = m.uint();
@@ -80,16 +93,33 @@ public final class CosmicRobot implements WaylandRobot {
                         mode[0] = w;
                         mode[1] = h;
                     }
-                } else if (m.opcode == OUTPUT_EVENT_SCALE) {
-                    mode[2] = Math.max(1, m.uint());
                 }
             });
             wayland.roundtrip();
             if (mode[0] <= 0 || mode[1] <= 0) {
                 throw new WaylandRobotException("The compositor reported no current mode for its output");
             }
-            width = mode[0] / mode[2];
-            height = mode[1] / mode[2];
+            if (wayland.globals().containsKey(XDG_OUTPUT_MANAGER)) {
+                int manager = wayland.bind(XDG_OUTPUT_MANAGER, 1);
+                int xdgOutput = wayland.newId();
+                wayland.on(xdgOutput, m -> {
+                    if (m.opcode == XDG_OUTPUT_LOGICAL_SIZE) {
+                        logical[0] = m.uint();
+                        logical[1] = m.uint();
+                    }
+                });
+                wayland.send(manager, XDG_MANAGER_GET_XDG_OUTPUT,
+                        new WaylandConnection.Args().uint(xdgOutput).uint(output));
+                wayland.roundtrip();
+            }
+            // The pointer's range is the mode itself, the size of a capture. The kernel
+            // device reports a position in that range and the compositor spreads the
+            // range over the output, so the display scale never enters the arithmetic.
+            // Dividing by wl_output's scale was wrong twice: it put the pointer in
+            // another unit than the captures, and that scale is a rounded-up integer,
+            // 2 for a display at 125 %.
+            width = mode[0];
+            height = mode[1];
             kb = new VirtualKeyboard(wayland, seat);
             capture = new WaylandCapture(wayland, output);
             windows = new CosmicToplevels(wayland, seat);
@@ -161,7 +191,12 @@ public final class CosmicRobot implements WaylandRobot {
             return full;
         }
         BufferedImage part = new BufferedImage(clipped.width, clipped.height, BufferedImage.TYPE_INT_RGB);
-        part.getGraphics().drawImage(full.getSubimage(clipped.x, clipped.y, clipped.width, clipped.height), 0, 0, null);
+        Graphics g = part.getGraphics();
+        try {
+            g.drawImage(full.getSubimage(clipped.x, clipped.y, clipped.width, clipped.height), 0, 0, null);
+        } finally {
+            g.dispose();
+        }
         return part;
     }
 
@@ -184,14 +219,34 @@ public final class CosmicRobot implements WaylandRobot {
     }
 
     /**
-     * Lists the open windows.
+     * Lists the open windows. Their bounds are in the unit of captures and of the
+     * pointer, the pixels of the output: the area of a window can be captured or
+     * clicked as it is. The compositor gives them in its logical coordinates, which
+     * differ at a display scale other than 100 %; they are converted here. A window
+     * the compositor has not placed yet has empty bounds.
      *
      * @return the windows, with title, application id, state and position
      */
     @Override
     public synchronized List<DesktopWaylandWindow> windows() {
         ensureOpen();
-        return windows.windows();
+        List<DesktopWaylandWindow> listed = windows.windows();
+        double sx = logical[0] > 0 ? width / (double) logical[0] : 1;
+        double sy = logical[1] > 0 ? height / (double) logical[1] : 1;
+        if (sx == 1 && sy == 1) {
+            return listed;
+        }
+        List<DesktopWaylandWindow> inPixels = new ArrayList<>(listed.size());
+        for (DesktopWaylandWindow w : listed) {
+            Rectangle b = w.bounds();
+            int left = (int) Math.round(b.x * sx);
+            int top = (int) Math.round(b.y * sy);
+            int right = (int) Math.round((b.x + b.width) * sx);
+            int bottom = (int) Math.round((b.y + b.height) * sy);
+            inPixels.add(new DesktopWaylandWindow(w.id(), w.title(), w.wmClass(), w.pid(), w.focused(),
+                    w.minimized(), w.maximized(), new Rectangle(left, top, right - left, bottom - top)));
+        }
+        return inPixels;
     }
 
     /**
@@ -255,7 +310,8 @@ public final class CosmicRobot implements WaylandRobot {
     }
 
     /**
-     * The desktop size the pointer covers, in logical pixels.
+     * The size of the screen, in the pixels of the output's mode: the size of a
+     * whole capture and the range {@link #mouseMove} covers.
      *
      * @return width and height
      */

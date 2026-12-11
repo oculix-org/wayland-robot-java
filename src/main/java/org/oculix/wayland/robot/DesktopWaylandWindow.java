@@ -13,7 +13,11 @@ import java.awt.Rectangle;
  * @param focused whether the window had the keyboard focus when it was listed
  * @param minimized whether the window was minimized when it was listed
  * @param maximized whether the window was maximized when it was listed
- * @param bounds the window frame without its shadow, in the desktop's coordinates
+ * @param bounds the window frame without its shadow. On COSMIC, in the pixels of
+ *     captures and of the pointer; empty while the compositor has not placed the
+ *     window. On GNOME, in mutter's logical coordinates, which differ from capture
+ *     pixels at a display scale other than 100 %: use
+ *     {@link WaylandRobot#captureWindow(long)} to capture a window there
  */
 public record DesktopWaylandWindow(long id, String title, String wmClass, int pid, boolean focused,
         boolean minimized, boolean maximized, Rectangle bounds) {

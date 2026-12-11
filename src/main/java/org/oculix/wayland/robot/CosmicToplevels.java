@@ -18,6 +18,8 @@ import java.util.Map;
  */
 final class CosmicToplevels {
 
+    // ext_foreign_toplevel_handle_v1 and zcosmic_toplevel_handle_v1: destroy is their first request
+    private static final int HANDLE_DESTROY = 0;
     // ext_foreign_toplevel_list_v1 / ext_foreign_toplevel_handle_v1
     private static final int LIST_EVENT_TOPLEVEL = 0;
     private static final int FOREIGN_CLOSED = 0;
@@ -40,6 +42,8 @@ final class CosmicToplevels {
     private static final int MANAGER_UNSET_MINIMIZED = 6;
 
     private static final class Toplevel {
+        /** The id callers know the window by: never given to another window. */
+        final long id;
         final int foreign;
         final int cosmic;
         String title = "";
@@ -50,7 +54,8 @@ final class CosmicToplevels {
         boolean closed;
         final Rectangle bounds = new Rectangle();
 
-        Toplevel(int foreign, int cosmic) {
+        Toplevel(long id, int foreign, int cosmic) {
+            this.id = id;
             this.foreign = foreign;
             this.cosmic = cosmic;
         }
@@ -60,7 +65,11 @@ final class CosmicToplevels {
     private final int seat;
     private final int info;
     private final int manager;
-    private final Map<Integer, Toplevel> byCosmic = new LinkedHashMap<>();
+    private final Map<Long, Toplevel> byId = new LinkedHashMap<>();
+    /** Window ids are this class's own count: a Wayland object id is used again once released. */
+    private long nextWindowId = 1;
+    /** A window was announced since its COSMIC details were last waited for. */
+    private boolean announced;
 
     CosmicToplevels(WaylandConnection wayland, int seat) {
         this.wayland = wayland;
@@ -72,22 +81,48 @@ final class CosmicToplevels {
             if (m.opcode == LIST_EVENT_TOPLEVEL) {
                 int foreign = m.uint();
                 int cosmic = wayland.newId();
-                Toplevel t = new Toplevel(foreign, cosmic);
-                byCosmic.put(cosmic, t);
+                Toplevel t = new Toplevel(nextWindowId++, foreign, cosmic);
+                byId.put(t.id, t);
+                announced = true;
                 wayland.on(foreign, ev -> foreignEvent(t, ev));
                 wayland.on(cosmic, ev -> cosmicEvent(t, ev));
                 wayland.send(info, INFO_GET_COSMIC_TOPLEVEL, new WaylandConnection.Args().uint(cosmic).uint(foreign));
             }
         });
-        // The first roundtrip brings the windows, the second their COSMIC details.
-        wayland.roundtrip();
-        wayland.roundtrip();
+        sync();
     }
 
-    private static void foreignEvent(Toplevel t, WaylandConnection.Message m) {
+    /**
+     * Brings the state up to date. One roundtrip brings the windows; when one of
+     * them is new, its COSMIC details were only asked for during that roundtrip,
+     * and a second one brings them.
+     */
+    private void sync() {
+        wayland.roundtrip();
+        if (announced) {
+            announced = false;
+            wayland.roundtrip();
+        }
+    }
+
+    /**
+     * Forgets a closed window and destroys its two handles, as both protocols ask:
+     * without it every window ever opened would stay in this client and in the
+     * compositor for as long as the robot lives.
+     */
+    private void release(Toplevel t) {
+        t.closed = true;
+        if (byId.remove(t.id) != null) {
+            wayland.send(t.cosmic, HANDLE_DESTROY, new WaylandConnection.Args());
+            wayland.send(t.foreign, HANDLE_DESTROY, new WaylandConnection.Args());
+            wayland.off(t.foreign);
+        }
+    }
+
+    private void foreignEvent(Toplevel t, WaylandConnection.Message m) {
         switch (m.opcode) {
             case FOREIGN_CLOSED:
-                t.closed = true;
+                release(t);
                 break;
             case FOREIGN_TITLE:
                 t.title = nonNull(m.string());
@@ -100,10 +135,10 @@ final class CosmicToplevels {
         }
     }
 
-    private static void cosmicEvent(Toplevel t, WaylandConnection.Message m) {
+    private void cosmicEvent(Toplevel t, WaylandConnection.Message m) {
         switch (m.opcode) {
             case COSMIC_CLOSED:
-                t.closed = true;
+                release(t);
                 break;
             case COSMIC_STATE: {
                 ByteBuffer states = ByteBuffer.wrap(m.array()).order(ByteOrder.nativeOrder());
@@ -137,11 +172,11 @@ final class CosmicToplevels {
      * @return the windows, in the order the compositor announced them
      */
     List<DesktopWaylandWindow> windows() {
-        wayland.roundtrip();
+        sync();
         List<DesktopWaylandWindow> list = new ArrayList<>();
-        for (Toplevel t : byCosmic.values()) {
+        for (Toplevel t : byId.values()) {
             if (!t.closed) {
-                list.add(new DesktopWaylandWindow(t.cosmic, t.title, t.appId, -1, t.activated,
+                list.add(new DesktopWaylandWindow(t.id, t.title, t.appId, -1, t.activated,
                         t.minimized, t.maximized, new Rectangle(t.bounds)));
             }
         }
@@ -204,7 +239,7 @@ final class CosmicToplevels {
     }
 
     private Toplevel find(long id) {
-        Toplevel t = byCosmic.get((int) id);
+        Toplevel t = byId.get(id);
         return t == null || t.closed ? null : t;
     }
 }
