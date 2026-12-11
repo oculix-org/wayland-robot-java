@@ -330,14 +330,19 @@ public final class GnomeWindows implements Closeable {
     }
 
     private static String run(String... command) {
+        Path captured = null;
         try {
-            Process process = new ProcessBuilder(command).redirectErrorStream(true).start();
+            // The output goes to a file: reading it from a pipe waits for the command
+            // to end, so a command that hangs would never reach the timeout below.
+            captured = Files.createTempFile("oculix-command", ".out");
+            Process process = new ProcessBuilder(command).redirectErrorStream(true)
+                    .redirectOutput(captured.toFile()).start();
             process.getOutputStream().close();
-            String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
             if (!process.waitFor(COMMAND_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
                 process.destroyForcibly();
                 throw new WaylandRobotException(command[0] + " did not finish in time");
             }
+            String output = new String(Files.readAllBytes(captured), StandardCharsets.UTF_8);
             if (process.exitValue() != 0) {
                 throw new WaylandRobotException(String.join(" ", command) + " failed: " + output.trim());
             }
@@ -347,6 +352,8 @@ public final class GnomeWindows implements Closeable {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new WaylandRobotException("Interrupted while running " + command[0], e);
+        } finally {
+            deleteQuietly(captured);
         }
     }
 }

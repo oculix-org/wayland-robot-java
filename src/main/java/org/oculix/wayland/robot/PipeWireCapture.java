@@ -145,7 +145,34 @@ final class PipeWireCapture implements AutoCloseable {
      *     the frame, or the capture is closed
      */
     BufferedImage capture(Rectangle area, long timeoutMs) {
-        Frame frame;
+        Frame frame = awaitFrame(timeoutMs);
+        Rectangle clipped = area.intersection(new Rectangle(0, 0, frame.width, frame.height));
+        if (clipped.isEmpty()) {
+            throw new WaylandRobotException("Capture area " + area + " is outside the "
+                    + frame.width + "x" + frame.height + " stream");
+        }
+        BufferedImage image = new BufferedImage(clipped.width, clipped.height, BufferedImage.TYPE_INT_RGB);
+        image.setRGB(0, 0, clipped.width, clipped.height,
+                frame.pixels, clipped.y * frame.width + clipped.x, frame.width);
+        return image;
+    }
+
+    /**
+     * The size of the stream's frames, in pixels, waiting for the first frame if
+     * none has arrived yet. On a scaled display it differs from the size the
+     * compositor announces for the stream, which is in its logical coordinates.
+     *
+     * @param timeoutMs how long to wait for the first frame
+     * @return width and height of a frame
+     * @throws WaylandRobotException if no frame arrives in time, or the capture is closed
+     */
+    java.awt.Dimension frameSize(long timeoutMs) {
+        Frame frame = awaitFrame(timeoutMs);
+        return new java.awt.Dimension(frame.width, frame.height);
+    }
+
+    /** The latest frame, waiting for the first one. */
+    private Frame awaitFrame(long timeoutMs) {
         synchronized (lock) {
             long deadline = System.currentTimeMillis() + timeoutMs;
             while (latest == null && !closed) {
@@ -163,17 +190,8 @@ final class PipeWireCapture implements AutoCloseable {
             if (closed) {
                 throw new WaylandRobotException("The screen capture is closed");
             }
-            frame = latest;
+            return latest;
         }
-        Rectangle clipped = area.intersection(new Rectangle(0, 0, frame.width, frame.height));
-        if (clipped.isEmpty()) {
-            throw new WaylandRobotException("Capture area " + area + " is outside the "
-                    + frame.width + "x" + frame.height + " stream");
-        }
-        BufferedImage image = new BufferedImage(clipped.width, clipped.height, BufferedImage.TYPE_INT_RGB);
-        image.setRGB(0, 0, clipped.width, clipped.height,
-                frame.pixels, clipped.y * frame.width + clipped.x, frame.width);
-        return image;
     }
 
     /** Stops the pipeline. Idempotent. */

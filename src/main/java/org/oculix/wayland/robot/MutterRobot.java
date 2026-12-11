@@ -178,9 +178,12 @@ public final class MutterRobot implements WaylandRobot {
     }
 
     /**
-     * Returns where the recorded monitor sits and how large its stream is, in the
-     * coordinates mutter uses for pointer motion. A caller whose own coordinates
-     * differ, such as AWT under a scaled XWayland, converts with this rectangle.
+     * Returns where the recorded monitor sits and how large it is, as mutter
+     * announces them: in its logical coordinates, those of the window list. On a
+     * scaled display the frames of the stream are larger than this size, and it is
+     * in the pixels of those frames that {@link #mouseMove} and
+     * {@link #createScreenCapture} take their positions: mutter itself divides a
+     * pointer position by the scale.
      *
      * @return the stream's position and size; width and height are 0 when mutter
      *     did not report them
@@ -258,10 +261,33 @@ public final class MutterRobot implements WaylandRobot {
                 if (w.minimized()) {
                     throw new WaylandRobotException("Window " + id + " is minimized: restore it before capturing");
                 }
-                return createScreenCapture(w.bounds());
+                return createScreenCapture(toStreamPixels(w.bounds()));
             }
         }
         throw new WaylandRobotException("No open window with id " + id);
+    }
+
+    /**
+     * Turns a rectangle of the desktop, as the window list gives it, into the area
+     * {@link #createScreenCapture} takes.
+     *
+     * <p>Mutter places windows in logical coordinates and announces the stream's
+     * position and size in them too, while the frames of the stream, and so the
+     * captures, are in pixels: on a display at 200 % a frame is twice as wide as
+     * the announced size. The ratio of the two is the scale to apply.
+     */
+    private Rectangle toStreamPixels(Rectangle desktop) {
+        if (capture == null) {
+            capture = new PipeWireCapture(nodeId);
+        }
+        java.awt.Dimension frame = capture.frameSize(FIRST_FRAME_TIMEOUT_MS);
+        double sx = streamWidth > 0 ? frame.width / (double) streamWidth : 1;
+        double sy = streamHeight > 0 ? frame.height / (double) streamHeight : 1;
+        int left = (int) Math.floor((desktop.x - streamX) * sx);
+        int top = (int) Math.floor((desktop.y - streamY) * sy);
+        int right = (int) Math.ceil((desktop.x + desktop.width - streamX) * sx);
+        int bottom = (int) Math.ceil((desktop.y + desktop.height - streamY) * sy);
+        return new Rectangle(streamX + left, streamY + top, right - left, bottom - top);
     }
 
     private GnomeWindows gnomeWindows() {
