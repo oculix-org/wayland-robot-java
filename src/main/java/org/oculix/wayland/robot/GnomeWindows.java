@@ -1,5 +1,6 @@
 package org.oculix.wayland.robot;
 
+import java.awt.Point;
 import java.awt.Rectangle;
 import java.io.Closeable;
 import java.io.IOException;
@@ -43,7 +44,7 @@ public final class GnomeWindows implements Closeable {
     static final String UUID = "oculix-window-control@oculix.org";
 
     /** Must match {@code VERSION} in {@code extension.js}. */
-    static final int EXTENSION_VERSION = 1;
+    static final int EXTENSION_VERSION = 2;
 
     private static final String SHELL_BUS = "org.gnome.Shell";
     private static final String OBJECT_PATH = "/org/oculix/WindowControl";
@@ -152,6 +153,21 @@ public final class GnomeWindows implements Closeable {
             return control.FocusedId().longValue();
         } catch (DBusExecutionException e) {
             throw new WaylandRobotException("Cannot read the focused window", e);
+        }
+    }
+
+    /**
+     * Reads where the pointer is, whoever moved it.
+     *
+     * @return its position in mutter's logical coordinates, those of {@link #windows()}
+     * @throws WaylandRobotException if the extension does not answer
+     */
+    public Point pointer() {
+        try {
+            GnomePointerStruct position = control.Pointer();
+            return new Point(position.x, position.y);
+        } catch (DBusExecutionException e) {
+            throw new WaylandRobotException("Cannot read the pointer position", e);
         }
     }
 

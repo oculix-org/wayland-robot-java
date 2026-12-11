@@ -6,7 +6,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 // Bump together with GnomeWindows.EXTENSION_VERSION.
-const VERSION = 1;
+const VERSION = 2;
 
 const ID_TO_FOUND = `
       <arg type="t" direction="in" name="id"/>
@@ -17,6 +17,7 @@ const INTERFACE = `<node>
     <method name="Version"><arg type="u" direction="out" name="version"/></method>
     <method name="List"><arg type="a(tssibbbiiii)" direction="out" name="windows"/></method>
     <method name="FocusedId"><arg type="t" direction="out" name="id"/></method>
+    <method name="Pointer"><arg type="(ii)" direction="out" name="position"/></method>
     <method name="Activate">${ID_TO_FOUND}</method>
     <method name="Close">${ID_TO_FOUND}</method>
     <method name="Minimize">${ID_TO_FOUND}</method>
@@ -94,6 +95,12 @@ class WindowControl {
 
     FocusedId() {
         return global.display.focus_window?.get_id() ?? 0;
+    }
+
+    // Where the pointer is, whoever moved it, in the coordinates of List.
+    Pointer() {
+        const [x, y] = global.get_pointer();
+        return [x, y];
     }
 
     Activate(id) {

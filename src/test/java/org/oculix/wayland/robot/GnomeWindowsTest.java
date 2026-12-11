@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
@@ -47,6 +48,20 @@ class GnomeWindowsTest {
             assertNotNull(script, "extension.js must be packaged next to GnomeWindows");
             String source = new String(script.readAllBytes(), StandardCharsets.UTF_8);
             assertTrue(source.contains("const VERSION = " + GnomeWindows.EXTENSION_VERSION + ";"));
+        }
+    }
+
+    @Test
+    void shippedExtensionDeclaresEveryMethodOfTheBinding() throws IOException {
+        try (InputStream script = GnomeWindows.class.getResourceAsStream("gnome-extension/extension.js")) {
+            assertNotNull(script, "extension.js must be packaged next to GnomeWindows");
+            String source = new String(script.readAllBytes(), StandardCharsets.UTF_8);
+            for (Method method : GnomeWindowControlInterface.class.getDeclaredMethods()) {
+                if (!method.isSynthetic()) {
+                    assertTrue(source.contains("<method name=\"" + method.getName() + "\">"),
+                            "extension.js does not declare " + method.getName());
+                }
+            }
         }
     }
 }

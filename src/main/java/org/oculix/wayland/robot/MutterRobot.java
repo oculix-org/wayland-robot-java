@@ -1,5 +1,6 @@
 package org.oculix.wayland.robot;
 
+import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.event.InputEvent;
 import java.awt.image.BufferedImage;
@@ -277,17 +278,71 @@ public final class MutterRobot implements WaylandRobot {
      * the announced size. The ratio of the two is the scale to apply.
      */
     private Rectangle toStreamPixels(Rectangle desktop) {
+        double[] scale = frameScale();
+        int left = (int) Math.floor((desktop.x - streamX) * scale[0]);
+        int top = (int) Math.floor((desktop.y - streamY) * scale[1]);
+        int right = (int) Math.ceil((desktop.x + desktop.width - streamX) * scale[0]);
+        int bottom = (int) Math.ceil((desktop.y + desktop.height - streamY) * scale[1]);
+        return new Rectangle(streamX + left, streamY + top, right - left, bottom - top);
+    }
+
+    /**
+     * How many pixels of a frame one logical unit covers, across and down: 1 at a
+     * display scale of 100 %. Waits for the first frame of the stream if none has
+     * arrived yet.
+     */
+    private double[] frameScale() {
         if (capture == null) {
             capture = new PipeWireCapture(nodeId);
         }
         java.awt.Dimension frame = capture.frameSize(FIRST_FRAME_TIMEOUT_MS);
-        double sx = streamWidth > 0 ? frame.width / (double) streamWidth : 1;
-        double sy = streamHeight > 0 ? frame.height / (double) streamHeight : 1;
-        int left = (int) Math.floor((desktop.x - streamX) * sx);
-        int top = (int) Math.floor((desktop.y - streamY) * sy);
-        int right = (int) Math.ceil((desktop.x + desktop.width - streamX) * sx);
-        int bottom = (int) Math.ceil((desktop.y + desktop.height - streamY) * sy);
-        return new Rectangle(streamX + left, streamY + top, right - left, bottom - top);
+        return new double[] {
+            streamWidth > 0 ? frame.width / (double) streamWidth : 1,
+            streamHeight > 0 ? frame.height / (double) streamHeight : 1};
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Read through the OculiX GNOME Shell extension. GNOME Shell reports whole
+     * logical coordinates, converted here to the pixels {@link #mouseMove} takes:
+     * on a scaled display the result can differ by a pixel or two from the
+     * position last asked for. The first call may wait for the first frame of the
+     * stream, whose size gives the scale.
+     *
+     * @throws WaylandRobotException if the extension is missing or does not answer
+     */
+    @Override
+    public synchronized Point pointer() {
+        Point logical = gnomeWindows().pointer();
+        double[] scale = frameScale();
+        return new Point(streamX + (int) Math.round((logical.x - streamX) * scale[0]),
+                streamY + (int) Math.round((logical.y - streamY) * scale[1]));
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Read through the OculiX GNOME Shell extension.
+     *
+     * @throws WaylandRobotException if the extension is missing or does not answer
+     */
+    @Override
+    public synchronized String clipboard() {
+        return gnomeWindows().clipboard();
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Written through the OculiX GNOME Shell extension: GNOME Shell holds the
+     * text itself, which stays available after this robot is closed.
+     *
+     * @throws WaylandRobotException if the extension is missing or does not answer
+     */
+    @Override
+    public synchronized void setClipboard(String text) {
+        gnomeWindows().setClipboard(text);
     }
 
     private GnomeWindows gnomeWindows() {

@@ -42,6 +42,13 @@ public interface GnomeWindowControlInterface extends DBusInterface {
     UInt64 FocusedId();
 
     /**
+     * Reads where the pointer is, whoever moved it.
+     *
+     * @return its position, in the coordinates of the window list
+     */
+    GnomePointerStruct Pointer();
+
+    /**
      * Asks a window to close, as its close button would.
      *
      * @param id Mutter's window id
