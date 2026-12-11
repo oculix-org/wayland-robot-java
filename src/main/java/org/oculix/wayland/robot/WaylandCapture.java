@@ -1,5 +1,6 @@
 package org.oculix.wayland.robot;
 
+import java.awt.Point;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.io.IOException;
@@ -22,6 +23,11 @@ final class WaylandCapture {
 
     // ext_image_copy_capture_manager_v1
     private static final int MANAGER_CREATE_SESSION = 0;
+    private static final int MANAGER_CREATE_POINTER_CURSOR_SESSION = 1;
+    // ext_image_copy_capture_cursor_session_v1
+    private static final int CURSOR_DESTROY = 0;
+    private static final int CURSOR_LEAVE = 1;
+    private static final int CURSOR_POSITION = 2;
     // ext_*_image_capture_source_manager_v1
     private static final int SOURCE_MANAGER_CREATE_SOURCE = 0;
     private static final int SOURCE_DESTROY = 0;
@@ -95,6 +101,48 @@ final class WaylandCapture {
         wayland.send(windowSources, SOURCE_MANAGER_CREATE_SOURCE,
                 new WaylandConnection.Args().uint(source).uint(foreignToplevel));
         return capture(source);
+    }
+
+    /**
+     * Reads where the pointer is on the output, whoever moved it.
+     *
+     * <p>The protocol has a cursor session, made to draw the cursor over a
+     * capture: it reports the position of the cursor's hotspot, in the pixels of
+     * the capture, as soon as it is created and at each move. The session is
+     * opened for one answer and destroyed: left open, it would receive an event
+     * for every move of the mouse, which nobody reads between two calls.
+     *
+     * @param pointer a {@code wl_pointer} of the seat
+     * @return the position, in output pixels
+     * @throws WaylandRobotException if the compositor gives no position: the
+     *     pointer is on another output
+     */
+    Point pointerPosition(int pointer) {
+        int source = wayland.newId();
+        wayland.send(outputSources, SOURCE_MANAGER_CREATE_SOURCE,
+                new WaylandConnection.Args().uint(source).uint(output));
+        int cursor = wayland.newId();
+        int[] position = new int[2];
+        boolean[] known = {false};
+        wayland.on(cursor, m -> {
+            if (m.opcode == CURSOR_POSITION) {
+                position[0] = m.uint();
+                position[1] = m.uint();
+                known[0] = true;
+            } else if (m.opcode == CURSOR_LEAVE) {
+                known[0] = false;
+            }
+        });
+        wayland.send(copyManager, MANAGER_CREATE_POINTER_CURSOR_SESSION,
+                new WaylandConnection.Args().uint(cursor).uint(source).uint(pointer));
+        wayland.roundtrip();
+        wayland.send(cursor, CURSOR_DESTROY, new WaylandConnection.Args());
+        wayland.send(source, SOURCE_DESTROY, new WaylandConnection.Args());
+        if (!known[0]) {
+            throw new WaylandRobotException("The compositor did not say where the pointer is:"
+                    + " it is not on the output this robot works with");
+        }
+        return new Point(position[0], position[1]);
     }
 
     private BufferedImage capture(int source) {

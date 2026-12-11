@@ -1,6 +1,7 @@
 package org.oculix.wayland.robot;
 
 import java.awt.Graphics;
+import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -39,6 +40,10 @@ public final class CosmicRobot implements WaylandRobot {
         "zcosmic_toplevel_manager_v1",
     };
 
+    // wl_seat
+    private static final int SEAT_GET_POINTER = 0;
+    private static final int SEAT_EVENT_CAPABILITIES = 0;
+    private static final int SEAT_CAPABILITY_POINTER = 0x1;
     private static final int OUTPUT_EVENT_MODE = 1;
     private static final int MODE_CURRENT = 0x1;
     // zxdg_output_manager_v1 / zxdg_output_v1
@@ -51,6 +56,12 @@ public final class CosmicRobot implements WaylandRobot {
     private final WaylandCapture capture;
     private final CosmicToplevels windows;
     private final UinputPointer pointer;
+    private final WaylandClipboard clipboard = new WaylandClipboard();
+    private final int seat;
+    /** The seat's capabilities, as the compositor last announced them. */
+    private final int[] seatCapabilities = new int[1];
+    /** The seat's {@code wl_pointer}, asked for on the first {@link #pointer()}; 0 until then. */
+    private int seatPointer;
     private final int width;
     private final int height;
     /**
@@ -81,7 +92,12 @@ public final class CosmicRobot implements WaylandRobot {
             if (!missing.isEmpty()) {
                 throw new WaylandRobotException("The compositor lacks " + String.join(", ", missing));
             }
-            int seat = wayland.bind("wl_seat", 1);
+            seat = wayland.bind("wl_seat", 1);
+            wayland.on(seat, m -> {
+                if (m.opcode == SEAT_EVENT_CAPABILITIES) {
+                    seatCapabilities[0] = m.uint();
+                }
+            });
             int output = wayland.bind("wl_output", 2);
             int[] mode = new int[2];   // width, height
             wayland.on(output, m -> {
@@ -310,6 +326,56 @@ public final class CosmicRobot implements WaylandRobot {
     }
 
     /**
+     * {@inheritDoc}
+     *
+     * <p>Asked of the compositor through the cursor session of the image copy
+     * protocol, on the output this robot works with. The answer is in the pixels
+     * of a capture, the unit of {@link #mouseMove}.
+     *
+     * @throws WaylandRobotException if the seat has no pointer, or the pointer is
+     *     on another output
+     */
+    @Override
+    public synchronized Point pointer() {
+        ensureOpen();
+        if (seatPointer == 0) {
+            // The capabilities as they are now: the virtual mouse was created after the seat was bound.
+            wayland.roundtrip();
+            if ((seatCapabilities[0] & SEAT_CAPABILITY_POINTER) == 0) {
+                throw new WaylandRobotException("The seat has no pointer to read the position of");
+            }
+            seatPointer = wayland.newId();
+            wayland.send(seat, SEAT_GET_POINTER, new WaylandConnection.Args().uint(seatPointer));
+        }
+        return capture.pointerPosition(seatPointer);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws WaylandRobotException if the compositor does not offer
+     *     {@code ext_data_control_manager_v1}, or the owner of the clipboard does
+     *     not hand its text over
+     */
+    @Override
+    public synchronized String clipboard() {
+        ensureOpen();
+        return clipboard.text();
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws WaylandRobotException if the compositor does not offer
+     *     {@code ext_data_control_manager_v1} or refuses the text
+     */
+    @Override
+    public synchronized void setClipboard(String text) {
+        ensureOpen();
+        clipboard.setText(text);
+    }
+
+    /**
      * The size of the screen, in the pixels of the output's mode: the size of a
      * whole capture and the range {@link #mouseMove} covers.
      *
@@ -340,6 +406,7 @@ public final class CosmicRobot implements WaylandRobot {
             // the connection is going away anyway
         }
         pointer.close();
+        clipboard.close();
         wayland.close();
     }
 
