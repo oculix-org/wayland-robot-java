@@ -89,6 +89,16 @@ final class PortalToken {
             if (file.getParent() != null) {
                 Files.createDirectories(file.getParent());
             }
+            if (Files.notExists(file)) {
+                // Born private: written first and restricted after, the token would be
+                // readable by other users of the machine for a moment.
+                try {
+                    Files.createFile(file,
+                            PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
+                } catch (UnsupportedOperationException e) {
+                    // not a POSIX file system: the write below creates it
+                }
+            }
             Files.write(file, token.trim().getBytes(StandardCharsets.UTF_8));
             try {
                 Files.setPosixFilePermissions(file, PosixFilePermissions.fromString("rw-------"));

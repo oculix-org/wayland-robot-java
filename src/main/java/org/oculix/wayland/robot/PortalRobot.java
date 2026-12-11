@@ -35,9 +35,8 @@ import org.slf4j.LoggerFactory;
  *
  * <p>Input methods translate AWT-style codes (the bitmasks of
  * {@link InputEvent} and the {@link java.awt.event.KeyEvent} {@code VK_*} integers) into
- * the evdev codes the portal expects. The translation table is minimal
- * for now (mouse buttons + a small subset of keys) and will grow as the
- * library matures.
+ * the evdev codes the portal expects ({@link EvdevCodes}). An evdev code names
+ * a key, not a character: the desktop's layout decides what it types.
  *
  * <p>This class is thread-safe for individual method calls; concurrent use
  * across threads is supported by the underlying DBus connection, but the
@@ -99,12 +98,24 @@ public final class PortalRobot implements WaylandRobot {
      *     present, or the user denies consent.
      */
     public PortalRobot() {
+        DBusConnection connection = null;
         try {
-            this.conn = DBusConnectionBuilder.forSessionBus().build();
+            // A connection of its own, like the other engines: dbus-java shares one
+            // connection per bus by default, and a shared one only really closes, and
+            // releases the PipeWire file descriptor received on it, when its last user leaves.
+            connection = DBusConnectionBuilder.forSessionBus().withShared(false).build();
+            this.conn = connection;
             this.portal = conn.getRemoteObject(PORTAL_SERVICE, PORTAL_PATH, RemoteDesktopInterface.class);
             this.screenCast = conn.getRemoteObject(PORTAL_SERVICE, PORTAL_PATH, ScreenCastInterface.class);
             this.session = negotiateSession();
         } catch (Exception e) {
+            if (connection != null) {
+                try {
+                    connection.disconnect();
+                } catch (Exception ignored) {
+                    // nothing left to release
+                }
+            }
             throw new WaylandRobotException("Failed to initialize portal session", e);
         }
     }
@@ -201,14 +212,7 @@ public final class PortalRobot implements WaylandRobot {
         if (capture != null) {
             capture.close();
         }
-        // End the portal session before leaving: a desktop left with an open
-        // session keeps its screen share alive, and the next session can then
-        // wait for a Start that never completes.
-        try {
-            conn.getRemoteObject(PORTAL_SERVICE, session.getPath(), SessionInterface.class).Close();
-        } catch (Exception e) {
-            LOG.debug("Closing the portal session raised; it may already be gone", e);
-        }
+        closeSession(session);
         try {
             conn.disconnect();
         } catch (Exception e) {
@@ -217,6 +221,18 @@ public final class PortalRobot implements WaylandRobot {
     }
 
     // --- internals -----------------------------------------------------
+
+    /**
+     * Ends a portal session: a desktop left with an open session keeps its screen
+     * share alive, and the next session can then wait for a Start that never completes.
+     */
+    private void closeSession(DBusPath sessionPath) {
+        try {
+            conn.getRemoteObject(PORTAL_SERVICE, sessionPath.getPath(), SessionInterface.class).Close();
+        } catch (Exception e) {
+            LOG.debug("Closing the portal session raised; it may already be gone", e);
+        }
+    }
 
     private void ensureOpen() {
         if (closed) {
@@ -269,7 +285,18 @@ public final class PortalRobot implements WaylandRobot {
             throw new WaylandRobotException("CreateSession returned no session_handle");
         }
         DBusPath sessionPath = new DBusPath((String) sessionHandleVariant.getValue());
+        try {
+            selectAndStart(sessionPath);
+        } catch (Exception e) {
+            // The session exists from here on: a refusal or a timeout must not leave it open.
+            closeSession(sessionPath);
+            throw e;
+        }
+        return sessionPath;
+    }
 
+    /** Steps 2 to 4 of the negotiation, on a session that exists. */
+    private void selectAndStart(DBusPath sessionPath) throws Exception {
         // 2. SelectDevices — keyboard + pointer.
         Map<String, Variant<?>> selectOpts = new HashMap<>();
         selectOpts.put("types", new Variant<>(new UInt32(DEVICE_KEYBOARD | DEVICE_POINTER)));
@@ -312,8 +339,6 @@ public final class PortalRobot implements WaylandRobot {
             Variant<?> token = startResult == null ? null : startResult.get("restore_token");
             PortalToken.save(token == null ? null : String.valueOf(token.getValue()));
         }
-
-        return sessionPath;
     }
 
     /**
