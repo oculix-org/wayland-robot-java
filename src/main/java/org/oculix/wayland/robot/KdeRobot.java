@@ -105,7 +105,15 @@ public final class KdeRobot implements WaylandRobot {
         }
     }
 
+    /**
+     * How long one command may stay unanswered. Every command is answered at once;
+     * past this the helper is stopped, which ends the blocked read, and the command
+     * is tried once more on a fresh helper.
+     */
+    private static final long REPLY_TIMEOUT_MS = 30_000;
+
     private final Object lock = new Object();
+    private final java.util.Timer watchdog = new java.util.Timer("kwin-input-watchdog", true);
     private final String helperPath;
     private final File kwinrc = new File(configHome(), "kwinrc");
     private Process helper;
@@ -123,10 +131,17 @@ public final class KdeRobot implements WaylandRobot {
     public KdeRobot() {
         helperPath = findHelper();
         if (helperPath == null) {
+            watchdog.cancel();
             throw new WaylandRobotException("kwin-input is not installed: screen capture and input"
                     + " only reach X11 windows on KDE Plasma Wayland without it");
         }
-        command("outputs");
+        try {
+            command("outputs");
+        } catch (RuntimeException e) {
+            // A helper that started but answered an error must not outlive the failed robot.
+            close();
+            throw e;
+        }
     }
 
     /**
@@ -297,9 +312,26 @@ public final class KdeRobot implements WaylandRobot {
                     }
                     helperIn.write(line.append('\n').toString());
                     helperIn.flush();
-                    String reply = helperOut.readLine();
+                    Process asked = helper;
+                    java.util.concurrent.atomic.AtomicBoolean timedOut = new java.util.concurrent.atomic.AtomicBoolean();
+                    java.util.TimerTask stop = new java.util.TimerTask() {
+                        @Override
+                        public void run() {
+                            timedOut.set(true);
+                            asked.destroyForcibly();
+                        }
+                    };
+                    watchdog.schedule(stop, REPLY_TIMEOUT_MS);
+                    String reply;
+                    try {
+                        reply = helperOut.readLine();
+                    } finally {
+                        stop.cancel();
+                    }
                     if (reply == null) {
-                        throw new IOException("kwin-input exited");
+                        throw new IOException(timedOut.get()
+                                ? "kwin-input did not answer within " + REPLY_TIMEOUT_MS / 1000 + " s"
+                                : "kwin-input exited");
                     }
                     if (reply.equals("ok")) {
                         return "";
@@ -309,6 +341,10 @@ public final class KdeRobot implements WaylandRobot {
                     }
                     throw new WaylandRobotException("kwin-input " + String.join(" ", args) + ": " + reply);
                 } catch (IOException e) {
+                    if (helper != null) {
+                        // Gone or deaf: without this its pipes and its process entry stay with the JVM.
+                        helper.destroy();
+                    }
                     helper = null;
                     line.setLength(line.length() - 1);
                     if (attempt == 1) {
@@ -397,10 +433,19 @@ public final class KdeRobot implements WaylandRobot {
         Path file = null;
         try {
             file = Files.createTempFile(runtimeDir(), "wayland-robot-capture-", ".raw");
-            String[] meta = command("capture", "" + lx, "" + ly, "" + lw, "" + lh, file.toString()).split(" ");
-            int width = Integer.parseInt(meta[0]);
-            int height = Integer.parseInt(meta[1]);
-            int stride = Integer.parseInt(meta[2]);
+            String reply = command("capture", "" + lx, "" + ly, "" + lw, "" + lh, file.toString());
+            String[] meta = reply.split(" ");
+            int width;
+            int height;
+            int stride;
+            try {
+                width = Integer.parseInt(meta[0]);
+                height = Integer.parseInt(meta[1]);
+                stride = Integer.parseInt(meta[2]);
+            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+                throw new WaylandRobotException("kwin-input capture answered \"" + reply
+                        + "\" instead of width, height and stride", e);
+            }
             byte[] data = Files.readAllBytes(file);
             ByteBuffer buffer = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN);
             // The captured image covers lx * f .. (lx + lw) * f, f = width / lw. Map
@@ -551,6 +596,7 @@ public final class KdeRobot implements WaylandRobot {
                 return;
             }
             closed = true;
+            watchdog.cancel();
             if (helper != null) {
                 helper.destroy();
                 helper = null;
