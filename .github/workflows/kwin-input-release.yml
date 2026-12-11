@@ -1,0 +1,175 @@
+# Builds the kwin-input packages this library hands to KDE Plasma users.
+#
+# kwin-input is a separate program by SamuelCGilbert (GPL-3.0-or-later). What is
+# built here is his 1.0.0 source with the patches of kwin-input/ applied, by his
+# own recipe: the .deb in an Ubuntu 24.04 container, the .rpm in a Fedora 43 one.
+# The 1.0.0 source is the archive of this repository's kwin-input-1.0.0 release,
+# checked against the checksums published with it.
+#
+# A push that touches kwin-input/ or this file only builds: the packages stay
+# as artifacts of the run. Pushing the tag kwin-input-<version> builds them and
+# publishes the release, <version> being the one the patches write into
+# debian/changelog and rpm/kwin-input.spec. KdeRobot.HELPER_VERSION and
+# publish-maven-central.yml name that release.
+
+name: kwin-input packages
+
+on:
+  push:
+    branches:
+      - '**'
+    tags:
+      - 'kwin-input-*'
+    # Not evaluated for a tag: a pushed tag always builds.
+    paths:
+      - 'kwin-input/**'
+      - '.github/workflows/kwin-input-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UPSTREAM_RELEASE: kwin-input-1.0.0
+  UPSTREAM_SOURCE: kwin-input-1.0.0-source.tar.gz
+  UPSTREAM_DIR: kwin-input-1.0.0
+
+jobs:
+  source:
+    name: Patched source
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.patch.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Take the 1.0.0 source, check it, apply the patches
+        id: patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir upstream out
+          gh release download "$UPSTREAM_RELEASE" --dir upstream
+          (cd upstream && sha256sum -c SHA256SUMS)
+          tar -xzf "upstream/$UPSTREAM_SOURCE"
+          for p in kwin-input/*.patch; do
+            echo "::group::$p"
+            patch -d "$UPSTREAM_DIR" -p1 --fuzz=0 --no-backup-if-mismatch -i "$PWD/$p"
+            echo "::endgroup::"
+          done
+          version=$(sed -n '1s/^kwin-input (\(.*\)) .*/\1/p' "$UPSTREAM_DIR/debian/changelog")
+          spec=$(sed -n 's/^Version:[[:space:]]*//p' "$UPSTREAM_DIR/rpm/kwin-input.spec")
+          if [ -z "$version" ] || [ "$version" != "$spec" ]; then
+            echo "::error::debian/changelog says '$version', rpm/kwin-input.spec says '$spec'"
+            exit 1
+          fi
+          mv "$UPSTREAM_DIR" "kwin-input-$version"
+          tar -czf "out/kwin-input-$version-source.tar.gz" "kwin-input-$version"
+          cp "kwin-input-$version/LICENSE" "out/kwin-input-$version-LICENSE.txt"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: source
+          path: out/*
+          if-no-files-found: error
+
+  deb:
+    name: Build .deb (Ubuntu 24.04)
+    needs: source
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    env:
+      VERSION: ${{ needs.source.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: source
+
+      - name: Build
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends build-essential devscripts equivs
+          tar -xzf "kwin-input-$VERSION-source.tar.gz"
+          mkdir out
+          cd "kwin-input-$VERSION"
+          mk-build-deps -i -r -t "apt-get -y -qq --no-install-recommends" debian/control
+          dpkg-buildpackage -b -us -uc
+          mv ../kwin-input_*.deb ../out/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: deb
+          path: out/*.deb
+          if-no-files-found: error
+
+  rpm:
+    name: Build .rpm (Fedora 43)
+    needs: source
+    runs-on: ubuntu-24.04
+    container: fedora:43
+    env:
+      VERSION: ${{ needs.source.outputs.version }}
+    steps:
+      - name: Install build tools
+        run: dnf install -y rpm-build tar gzip 'dnf-command(builddep)'
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: source
+
+      - name: Build
+        run: |
+          tar -xzf "kwin-input-$VERSION-source.tar.gz"
+          dnf builddep -y "kwin-input-$VERSION/rpm/kwin-input.spec"
+          mkdir -p ~/rpmbuild/SOURCES out
+          # The archive already has the root the spec expects: kwin-input-<version>.
+          cp "kwin-input-$VERSION-source.tar.gz" ~/rpmbuild/SOURCES/kwin-input.tar.gz
+          rpmbuild -bb "kwin-input-$VERSION/rpm/kwin-input.spec"
+          mv ~/rpmbuild/RPMS/x86_64/kwin-input-[0-9]*.rpm out/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rpm
+          path: out/*.rpm
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    if: github.ref_type == 'tag'
+    needs: [source, deb, rpm]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.source.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: repo
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create the release and upload the five files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$TAG" != "kwin-input-$VERSION" ]; then
+            echo "::error::the tag is $TAG but the patches build $VERSION: the tag must be kwin-input-$VERSION"
+            exit 1
+          fi
+          cd dist
+          sha256sum kwin-input* > SHA256SUMS
+          cat SHA256SUMS
+          # Not "Latest": that mark belongs to the releases of the library itself.
+          gh release view "$TAG" >/dev/null 2>&1 ||
+            gh release create "$TAG" --verify-tag --latest=false --title "kwin-input $VERSION" \
+              --notes-file ../repo/kwin-input/RELEASE_NOTES.md
+          gh release upload "$TAG" kwin-input* SHA256SUMS --clobber

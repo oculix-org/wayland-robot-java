@@ -1,0 +1,255 @@
+--- a/kwin-input.c
++++ b/kwin-input.c
+@@ -12,6 +12,8 @@
+ //   key COMBO...        press and release, e.g. ctrl+shift+Tab, Escape, super
+ //   keydown COMBO       press only
+ //   keyup COMBO         release only
++//                       (a modifier, and any key pressed while one is held, is sent
++//                       by key code so that shortcuts work on KWin before 6.7 too)
+ //   type TEXT           type text (characters must exist in the keyboard layout)
+ //   click BUTTON        left|middle|right|back|forward or 1-9
+ //   mousedown BUTTON / mouseup BUTTON
+@@ -41,7 +43,9 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <strings.h>
++#include <sys/mman.h>
+ #include <time.h>
++#include <unistd.h>
+ #include <wayland-client.h>
+ #include <xkbcommon/xkbcommon.h>
+ 
+@@ -61,6 +65,74 @@
+   }
+ }
+ 
++// --- The compositor's keymap ------------------------------------------------
++// Needed to send a key by its code: a code names a physical key, and which key
++// carries a symbol depends on the layout ("a" is not on the same key in QWERTY
++// and in AZERTY). The keyboard of the seat sends the keymap as soon as it is
++// asked for, and again each time the compositor changes it.
++
++static struct wl_seat *seat;
++static struct wl_keyboard *keyboard;
++static struct xkb_context *xkb;
++static struct xkb_keymap *keymap;  // NULL until the compositor has sent one
++
++static void kb_keymap(void *data, struct wl_keyboard *kb, uint32_t format,
++                      int32_t fd, uint32_t size) {
++  (void)data; (void)kb;
++  if (format == WL_KEYBOARD_KEYMAP_FORMAT_XKB_V1 && size > 0) {
++    char *text = mmap(NULL, size, PROT_READ, MAP_PRIVATE, fd, 0);
++    if (text != MAP_FAILED) {
++      if (!xkb) xkb = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
++      struct xkb_keymap *fresh = xkb_keymap_new_from_buffer(
++          xkb, text, strnlen(text, size), XKB_KEYMAP_FORMAT_TEXT_V1,
++          XKB_KEYMAP_COMPILE_NO_FLAGS);
++      munmap(text, size);
++      if (fresh) {
++        xkb_keymap_unref(keymap);
++        keymap = fresh;
++      }
++    }
++  }
++  close(fd);
++}
++static void kb_enter(void *d, struct wl_keyboard *k, uint32_t serial,
++                     struct wl_surface *surface, struct wl_array *keys) {
++  (void)d; (void)k; (void)serial; (void)surface; (void)keys;
++}
++static void kb_leave(void *d, struct wl_keyboard *k, uint32_t serial,
++                     struct wl_surface *surface) {
++  (void)d; (void)k; (void)serial; (void)surface;
++}
++static void kb_key(void *d, struct wl_keyboard *k, uint32_t serial,
++                   uint32_t time, uint32_t key, uint32_t state) {
++  (void)d; (void)k; (void)serial; (void)time; (void)key; (void)state;
++}
++static void kb_modifiers(void *d, struct wl_keyboard *k, uint32_t serial,
++                         uint32_t depressed, uint32_t latched, uint32_t locked,
++                         uint32_t group) {
++  (void)d; (void)k; (void)serial; (void)depressed; (void)latched; (void)locked;
++  (void)group;
++}
++static void kb_repeat(void *d, struct wl_keyboard *k, int32_t rate,
++                      int32_t delay) {
++  (void)d; (void)k; (void)rate; (void)delay;
++}
++static const struct wl_keyboard_listener keyboard_listener = {
++    kb_keymap, kb_enter, kb_leave, kb_key, kb_modifiers, kb_repeat};
++
++static void seat_capabilities(void *data, struct wl_seat *s, uint32_t caps) {
++  (void)data;
++  if ((caps & WL_SEAT_CAPABILITY_KEYBOARD) && !keyboard) {
++    keyboard = wl_seat_get_keyboard(s);
++    wl_keyboard_add_listener(keyboard, &keyboard_listener, NULL);
++  }
++}
++static void seat_name(void *d, struct wl_seat *s, const char *name) {
++  (void)d; (void)s; (void)name;
++}
++static const struct wl_seat_listener seat_listener = {seat_capabilities,
++                                                      seat_name};
++
+ static void global(void *data, struct wl_registry *reg, uint32_t name,
+                    const char *iface, uint32_t version) {
+   (void)data;
+@@ -68,6 +140,11 @@
+     fake_version = version < 6 ? version : 6;
+     fake = wl_registry_bind(reg, name, &org_kde_kwin_fake_input_interface,
+                             fake_version);
++  } else if (strcmp(iface, wl_seat_interface.name) == 0 && !seat) {
++    // Version 4 at most: the listeners above have the events up to that one.
++    seat = wl_registry_bind(reg, name, &wl_seat_interface,
++                            version < 4 ? version : 4);
++    wl_seat_add_listener(seat, &seat_listener, NULL);
+   }
+ }
+ static void global_remove(void *d, struct wl_registry *r, uint32_t n) {
+@@ -114,6 +191,88 @@
+   return true;
+ }
+ 
++// --- Keys sent by code, so that modifiers hold ------------------------------
++// KWin before 6.7 sends a key given by its symbol with that symbol's own
++// modifiers and nothing else: a Ctrl held at that moment is dropped, and a
++// Ctrl sent by symbol does not stay down (keyboard_keysym in KWin's
++// fakeinputbackend.cpp). "key ctrl+a" then types an "a". A key given by its
++// code is a plain key press on every version. So a modifier goes by code, and
++// so does any key pressed while a modifier is held; a symbol the layout has no
++// key for still goes by symbol.
++
++// The usual key of a modifier, when the keymap does not say. Alt_R falls back
++// on the left Alt: on many layouts the right one is AltGr.
++static int modifier_code(xkb_keysym_t sym) {
++  switch (sym) {
++    case XKB_KEY_Shift_L: return KEY_LEFTSHIFT;
++    case XKB_KEY_Shift_R: return KEY_RIGHTSHIFT;
++    case XKB_KEY_Control_L: return KEY_LEFTCTRL;
++    case XKB_KEY_Control_R: return KEY_RIGHTCTRL;
++    case XKB_KEY_Alt_L:
++    case XKB_KEY_Alt_R: return KEY_LEFTALT;
++    case XKB_KEY_Super_L:
++    case XKB_KEY_Meta_L: return KEY_LEFTMETA;
++    case XKB_KEY_Super_R:
++    case XKB_KEY_Meta_R: return KEY_RIGHTMETA;
++    default: return -1;
++  }
++}
++
++// The code of the key that gives this symbol with no modifier, in the layout
++// that is active now, or -1.
++static int code_for(xkb_keysym_t sym) {
++  if (!keymap) return -1;
++  xkb_layout_index_t layouts = xkb_keymap_num_layouts(keymap);
++  xkb_layout_index_t layout = layouts > 1 ? kq_layout() : 0;
++  if (layout >= layouts) layout = 0;
++  xkb_keycode_t last = xkb_keymap_max_keycode(keymap);
++  for (xkb_keycode_t key = xkb_keymap_min_keycode(keymap); key <= last; key++) {
++    const xkb_keysym_t *syms;
++    if (xkb_keymap_key_get_syms_by_level(keymap, key, layout, 0, &syms) == 1 &&
++        syms[0] == sym)
++      return (int)key - 8;  // an xkb key code is the evdev code plus 8
++  }
++  return -1;
++}
++
++// The keys this process holds down by code: they are released by code too.
++static struct { xkb_keysym_t sym; int code; } held[16];
++static int held_modifiers;
++
++static bool send_key(xkb_keysym_t sym, bool press) {
++  const int slots = (int)(sizeof held / sizeof *held);
++  int slot = -1, free_slot = -1;
++  for (int i = 0; i < slots; i++) {
++    if (held[i].code && held[i].sym == sym) slot = i;
++    else if (!held[i].code && free_slot < 0) free_slot = i;
++  }
++  bool modifier = modifier_code(sym) >= 0;
++  if (!press) {
++    if (slot < 0) return send_keysym(sym, false);
++    org_kde_kwin_fake_input_keyboard_key(fake, held[slot].code,
++                                         WL_KEYBOARD_KEY_STATE_RELEASED);
++    held[slot].code = 0;
++    if (modifier) held_modifiers--;
++    flush();
++    return true;
++  }
++  if (slot >= 0) return true;  // already down
++  if (fake_version >= 4 && free_slot >= 0 && (modifier || held_modifiers > 0)) {
++    int code = code_for(sym);
++    if (code <= 0 && modifier) code = modifier_code(sym);
++    if (code > 0) {
++      held[free_slot].sym = sym;
++      held[free_slot].code = code;
++      if (modifier) held_modifiers++;
++      org_kde_kwin_fake_input_keyboard_key(fake, code,
++                                           WL_KEYBOARD_KEY_STATE_PRESSED);
++      flush();
++      return true;
++    }
++  }
++  return send_keysym(sym, true);
++}
++
+ // Parse "ctrl+shift+Tab" into keysyms. A literal "+" key is written "plus".
+ static int parse_combo(const char *combo, xkb_keysym_t *out, int max) {
+   char *copy = strdup(combo), *save = NULL;
+@@ -138,10 +297,10 @@
+   if (n <= 0) return false;
+   if (press)
+     for (int i = 0; i < n; i++)
+-      if (!send_keysym(syms[i], true)) return false;
++      if (!send_key(syms[i], true)) return false;
+   if (release)
+     for (int i = n - 1; i >= 0; i--)
+-      if (!send_keysym(syms[i], false)) return false;
++      if (!send_key(syms[i], false)) return false;
+   return true;
+ }
+ 
+@@ -348,6 +507,10 @@
+     return 1;
+   }
+   org_kde_kwin_fake_input_authenticate(fake, "kwin-input", "Send keyboard and mouse input");
++  // Two more round trips: the seat says it has a keyboard, then that keyboard
++  // sends the keymap that send_key() looks key codes up in.
++  wl_display_roundtrip(display);
++  wl_display_roundtrip(display);
+   if (clear) {
+     // Fake input can only release what it pressed itself; the keys held on the
+     // real keyboard (e.g. the shortcut that started us) go through the bridge.
+--- a/kwin-query.c
++++ b/kwin-query.c
+@@ -213,6 +213,20 @@
+   return 0;
+ }
+ 
++unsigned int kq_layout(void) {
++  GDBusConnection *connection = bus();
++  if (!connection) return 0;
++  GVariant *r = g_dbus_connection_call_sync(connection, "org.kde.keyboard", "/Layouts",
++                                            "org.kde.KeyboardLayouts", "getLayout", NULL,
++                                            G_VARIANT_TYPE("(u)"), G_DBUS_CALL_FLAGS_NONE, 2000,
++                                            NULL, NULL);
++  if (!r) return 0;
++  guint32 index = 0;
++  g_variant_get(r, "(u)", &index);
++  g_variant_unref(r);
++  return index;
++}
++
+ int kq_windows(char *reply, size_t reply_len) {
+   char *r = run_script(
+       "function clean(s) { return String(s).replace(/[\\t\\n\\r\\x1e]/g, ' '); }\n"
+--- a/kwin-query.h
++++ b/kwin-query.h
+@@ -8,6 +8,8 @@
+ int kq_pointer(char *reply, size_t reply_len);
+ // reply: "name x y w h scale;..." (logical)
+ int kq_outputs(char *reply, size_t reply_len);
++// The index of the active keyboard layout, 0 when KWin does not answer
++unsigned int kq_layout(void);
+ // reply: windows bottom to top, see "windows" in kwin-input.c
+ int kq_windows(char *reply, size_t reply_len);
+ // Raise and focus a window by the id from kq_windows. -1 if there is no such window.
