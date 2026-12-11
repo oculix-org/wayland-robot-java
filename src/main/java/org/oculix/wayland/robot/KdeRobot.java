@@ -22,10 +22,16 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * {@link WaylandRobot} for KDE Plasma 6 on Wayland, with no consent dialog: the counterpart
@@ -41,6 +47,10 @@ import java.util.Map;
  * library. The published jar carries its release unchanged (the two packages, the source,
  * the licence, the checksums) so that {@link Setup} can hand them to the user, who decides
  * whether to install it.
+ *
+ * <p>Windows are listed and brought to the front by the helper too. Closing, minimizing,
+ * maximizing and restoring a window, for which it has no command, go through KWin scripts
+ * this library runs itself; the clipboard goes through the Wayland data control protocol.
  *
  * <p>Coordinates are those of {@code java.awt.Robot} under XWayland (X11 coordinates), which
  * are KWin's logical coordinates multiplied by the XWayland scale.
@@ -122,6 +132,37 @@ public final class KdeRobot implements WaylandRobot {
     private double xwaylandScale = 1;
     private long scaleChecked;
     private boolean closed;
+
+    /** A KWin window id, as kwin-input prints it: a UUID between braces. */
+    private static final Pattern KWIN_ID = Pattern.compile("[0-9A-Fa-f{}-]+");
+
+    /** Lists the ids of the maximized windows; 3 is KWin's MaximizeFull. */
+    private static final String MAXIMIZED_SCRIPT =
+            "var maximized = [], all = workspace.windowList();\n"
+            + "for (var i = 0; i < all.length; i++) {\n"
+            + "    if (Number(all[i].maximizeMode) === 3) { maximized.push(String(all[i].internalId)); }\n"
+            + "}\n"
+            + "reply(maximized.join(' '));\n";
+
+    // What a script does to the window it found, called "target".
+    private static final String CLOSE = "target.closeWindow();";
+    private static final String MINIMIZE = "target.minimized = true;";
+    private static final String MAXIMIZE =
+            "target.minimized = false; target.setMaximize(true, true); workspace.activeWindow = target;";
+    /** As on GNOME: a minimized window comes back as it was, otherwise a maximized one returns to its normal size. */
+    private static final String RESTORE =
+            "if (target.minimized) { target.minimized = false; } else { target.setMaximize(false, false); }"
+            + " workspace.activeWindow = target;";
+
+    /**
+     * KWin's window ids are UUIDs and {@link WaylandRobot} speaks of windows by number: the
+     * numbers are this robot's own count, kept for as long as the window is listed.
+     */
+    private final Map<String, Long> windowIds = new LinkedHashMap<>();
+    private long nextWindowId = 1;
+    /** Opened on the first call that needs a script, closed with the robot. */
+    private KWinScripts scripts;
+    private final WaylandClipboard clipboard = new WaylandClipboard();
 
     /**
      * Starts the helper.
@@ -495,7 +536,8 @@ public final class KdeRobot implements WaylandRobot {
         }
     }
 
-    private static Path runtimeDir() {
+    /** Where short-lived files go: the session's runtime directory, or the temporary one. */
+    static Path runtimeDir() {
         String dir = System.getenv("XDG_RUNTIME_DIR");
         if (dir != null && new File(dir).isDirectory()) {
             return new File(dir).toPath();
@@ -508,6 +550,7 @@ public final class KdeRobot implements WaylandRobot {
      *
      * @return the position in X11 coordinates
      */
+    @Override
     public Point pointer() {
         String[] xy = command("pointer").split(" ");
         double s = xwaylandScale();
@@ -580,6 +623,224 @@ public final class KdeRobot implements WaylandRobot {
         }
     }
 
+    // --- windows: listed and raised by kwin-input, the rest by KWin scripts ---
+
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Normal windows and dialogs of every virtual desktop, native Wayland ones included,
+     * bottom to top. Their bounds are in X11 coordinates, the unit of captures and of the
+     * pointer.
+     *
+     * @throws WaylandRobotException if kwin-input or KWin's script loader fails
+     */
+    @Override
+    public List<DesktopWaylandWindow> windows() {
+        synchronized (lock) {
+            String reply = command("windows");
+            // kwin-input's list has no maximized state: one script adds it.
+            Set<String> maximized = new HashSet<>(Arrays.asList(scripts().run(MAXIMIZED_SCRIPT).split(" ")));
+            double s = xwaylandScale();
+            Set<String> listed = new HashSet<>();
+            List<DesktopWaylandWindow> windows = new ArrayList<>();
+            try {
+                for (String[] f : windowRecords(reply)) {
+                    String kwinId = f[0];
+                    listed.add(kwinId);
+                    Long id = windowIds.get(kwinId);
+                    if (id == null) {
+                        id = nextWindowId++;
+                        windowIds.put(kwinId, id);
+                    }
+                    windows.add(new DesktopWaylandWindow(id, f[8], f[7], (int) Long.parseLong(f[1]),
+                            f[6].indexOf('a') >= 0, f[6].indexOf('m') >= 0, maximized.contains(kwinId),
+                            toX11(Integer.parseInt(f[2]), Integer.parseInt(f[3]), Integer.parseInt(f[4]),
+                                    Integer.parseInt(f[5]), s)));
+                }
+            } catch (NumberFormatException e) {
+                throw new WaylandRobotException("kwin-input listed a window with a field that is not a number", e);
+            }
+            windowIds.keySet().retainAll(listed);
+            return windows;
+        }
+    }
+
+    /**
+     * Splits kwin-input's answer to {@code windows}: one record per window, separated by the
+     * ASCII record separator, with tab-separated fields in the order id, pid, x, y, width,
+     * height, flags, class, title. The flags are {@code a} for the active window, {@code m}
+     * for a minimized one and {@code c} for one on the current desktop.
+     *
+     * @param reply the helper's answer
+     * @return the fields of each complete record
+     */
+    static List<String[]> windowRecords(String reply) {
+        List<String[]> records = new ArrayList<>();
+        for (String record : reply.split("\u001e")) {
+            String[] fields = record.split("\t", -1);
+            if (fields.length >= 9) {
+                records.add(fields);
+            }
+        }
+        return records;
+    }
+
+    /** Turns a rectangle in KWin's logical coordinates into X11 coordinates, edge by edge. */
+    static Rectangle toX11(int x, int y, int width, int height, double scale) {
+        int left = (int) Math.round(x * scale);
+        int top = (int) Math.round(y * scale);
+        int right = (int) Math.round((x + width) * scale);
+        int bottom = (int) Math.round((y + height) * scale);
+        return new Rectangle(left, top, right - left, bottom - top);
+    }
+
+    /**
+     * The script that finds one window and does something to it. It answers 1 when the
+     * window exists, 0 otherwise.
+     *
+     * @param kwinId the window's KWin id
+     * @param action JavaScript applied to the window, named {@code target}
+     * @return the script
+     * @throws WaylandRobotException if the id does not have the form of a KWin id
+     */
+    static String windowScript(String kwinId, String action) {
+        if (!KWIN_ID.matcher(kwinId).matches()) {
+            throw new WaylandRobotException("Not a KWin window id: " + kwinId);
+        }
+        return "var target = null, all = workspace.windowList();\n"
+                + "for (var i = 0; i < all.length; i++) {\n"
+                + "    if (String(all[i].internalId) === '" + kwinId + "') { target = all[i]; }\n"
+                + "}\n"
+                + "if (target) { " + action + " }\n"
+                + "reply(target ? 1 : 0);\n";
+    }
+
+    /** The KWin id behind a window number of {@link #windows()}, or null when it is not listed. */
+    private String kwinId(long id) {
+        synchronized (lock) {
+            for (Map.Entry<String, Long> entry : windowIds.entrySet()) {
+                if (entry.getValue() == id) {
+                    return entry.getKey();
+                }
+            }
+            return null;
+        }
+    }
+
+    private KWinScripts scripts() {
+        if (closed) {
+            throw new WaylandRobotException("KdeRobot is closed");
+        }
+        if (scripts == null) {
+            scripts = new KWinScripts();
+        }
+        return scripts;
+    }
+
+    private boolean onWindow(long id, String action) {
+        synchronized (lock) {
+            String kwinId = kwinId(id);
+            return kwinId != null && "1".equals(scripts().run(windowScript(kwinId, action)));
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * <p>A minimized window is shown again first.
+     */
+    @Override
+    public boolean activate(long id) {
+        String kwinId = kwinId(id);
+        return kwinId != null && activateWindow(kwinId);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws WaylandRobotException if KWin's script loader fails
+     */
+    @Override
+    public boolean closeWindow(long id) {
+        return onWindow(id, CLOSE);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws WaylandRobotException if KWin's script loader fails
+     */
+    @Override
+    public boolean minimize(long id) {
+        return onWindow(id, MINIMIZE);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * <p>The window is shown again if it was minimized, and gets the focus.
+     *
+     * @throws WaylandRobotException if KWin's script loader fails
+     */
+    @Override
+    public boolean maximize(long id) {
+        return onWindow(id, MAXIMIZE);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * <p>A minimized window returns to its previous state, even maximized; otherwise a
+     * maximized window returns to its normal size.
+     *
+     * @throws WaylandRobotException if KWin's script loader fails
+     */
+    @Override
+    public boolean restore(long id) {
+        return onWindow(id, RESTORE);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * <p>On KDE this is the part of the screen the window occupies: bring the window to the
+     * front first, or the image shows what covers it.
+     */
+    @Override
+    public BufferedImage captureWindow(long id) {
+        for (DesktopWaylandWindow w : windows()) {
+            if (w.id() == id) {
+                if (w.minimized()) {
+                    throw new WaylandRobotException("Window " + id + " is minimized: restore it before capturing");
+                }
+                return createScreenCapture(w.bounds());
+            }
+        }
+        throw new WaylandRobotException("No open window with id " + id);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws WaylandRobotException if KWin does not offer {@code ext_data_control_manager_v1},
+     *     or the owner of the clipboard does not hand its text over
+     */
+    @Override
+    public String clipboard() {
+        return clipboard.text();
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws WaylandRobotException if KWin does not offer {@code ext_data_control_manager_v1}
+     *     or refuses the text
+     */
+    @Override
+    public void setClipboard(String text) {
+        clipboard.setText(text);
+    }
+
     @Override
     public void delay(int ms) {
         try {
@@ -601,6 +862,11 @@ public final class KdeRobot implements WaylandRobot {
                 helper.destroy();
                 helper = null;
             }
+            if (scripts != null) {
+                scripts.close();
+                scripts = null;
+            }
+            clipboard.close();
         }
     }
 }
