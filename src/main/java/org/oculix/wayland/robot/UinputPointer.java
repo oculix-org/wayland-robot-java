@@ -89,6 +89,12 @@ public final class UinputPointer implements AutoCloseable {
     private final int width;
     private final int height;
     private final int pointer;
+    /**
+     * The bytes of one event, written again for each: a pointer sends three events per
+     * move, and native memory allocated per event would only be given back when the
+     * garbage collector gets to it.
+     */
+    private final Memory event;
     private volatile boolean closed;
 
     /**
@@ -97,7 +103,7 @@ public final class UinputPointer implements AutoCloseable {
      * @return {@code true} on Linux when {@code /dev/uinput} is writable
      */
     public static boolean isAvailable() {
-        return System.getProperty("os.name", "").toLowerCase().contains("linux")
+        return System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("linux")
                 && Files.isWritable(Paths.get(DEVICE));
     }
 
@@ -115,6 +121,7 @@ public final class UinputPointer implements AutoCloseable {
         }
         this.width = width;
         this.height = height;
+        this.event = new Memory(2L * Native.LONG_SIZE + 8);
         int ptr = -1;
         try {
             ptr = open("pointer");
@@ -150,11 +157,11 @@ public final class UinputPointer implements AutoCloseable {
      * @param x the column, from 0
      * @param y the row, from 0
      */
-    public void mouseMove(int x, int y) {
+    public synchronized void mouseMove(int x, int y) {
         ensureOpen();
-        emit(pointer, EV_ABS, ABS_X, clamp(x, width));
-        emit(pointer, EV_ABS, ABS_Y, clamp(y, height));
-        emit(pointer, EV_SYN, SYN_REPORT, 0);
+        emit(EV_ABS, ABS_X, clamp(x, width));
+        emit(EV_ABS, ABS_Y, clamp(y, height));
+        emit(EV_SYN, SYN_REPORT, 0);
     }
 
     /**
@@ -180,11 +187,11 @@ public final class UinputPointer implements AutoCloseable {
      *
      * @param wheelAmt notches, positive towards the user (down), as in AWT
      */
-    public void mouseWheel(int wheelAmt) {
+    public synchronized void mouseWheel(int wheelAmt) {
         ensureOpen();
         // REL_WHEEL counts up as positive; AWT counts down as positive.
-        emit(pointer, EV_REL, REL_WHEEL, -wheelAmt);
-        emit(pointer, EV_SYN, SYN_REPORT, 0);
+        emit(EV_REL, REL_WHEEL, -wheelAmt);
+        emit(EV_SYN, SYN_REPORT, 0);
     }
 
     private static void delay(int ms) {
@@ -294,13 +301,14 @@ public final class UinputPointer implements AutoCloseable {
         return m;
     }
 
-    private static void emit(int fd, int type, int code, int value) {
-        byte[] event = eventBytes(Native.LONG_SIZE, type, code, value);
-        Memory m = toMemory(event);
+    /** Writes one event. Called with this object's lock held: the events of one action stay together. */
+    private void emit(int type, int code, int value) {
+        byte[] bytes = eventBytes(Native.LONG_SIZE, type, code, value);
+        event.write(0, bytes, 0, bytes.length);
         try {
-            long written = C.LIB.write(fd, m, new NativeLong(event.length)).longValue();
-            if (written != event.length) {
-                throw new WaylandRobotException("Short write to " + DEVICE + ": " + written + " of " + event.length);
+            long written = C.LIB.write(pointer, event, new NativeLong(bytes.length)).longValue();
+            if (written != bytes.length) {
+                throw new WaylandRobotException("Short write to " + DEVICE + ": " + written + " of " + bytes.length);
             }
         } catch (LastErrorException e) {
             throw new WaylandRobotException("Write to " + DEVICE + " failed (errno " + e.getErrorCode() + ")", e);
@@ -333,23 +341,23 @@ public final class UinputPointer implements AutoCloseable {
         }
     }
 
-    private void sendButtons(int buttons, int state) {
+    private synchronized void sendButtons(int buttons, int state) {
         ensureOpen();
         boolean any = false;
         if ((buttons & InputEvent.BUTTON1_DOWN_MASK) != 0) {
-            emit(pointer, EV_KEY, EvdevCodes.BTN_LEFT, state);
+            emit(EV_KEY, EvdevCodes.BTN_LEFT, state);
             any = true;
         }
         if ((buttons & InputEvent.BUTTON2_DOWN_MASK) != 0) {
-            emit(pointer, EV_KEY, EvdevCodes.BTN_MIDDLE, state);
+            emit(EV_KEY, EvdevCodes.BTN_MIDDLE, state);
             any = true;
         }
         if ((buttons & InputEvent.BUTTON3_DOWN_MASK) != 0) {
-            emit(pointer, EV_KEY, EvdevCodes.BTN_RIGHT, state);
+            emit(EV_KEY, EvdevCodes.BTN_RIGHT, state);
             any = true;
         }
         if (any) {
-            emit(pointer, EV_SYN, SYN_REPORT, 0);
+            emit(EV_SYN, SYN_REPORT, 0);
         }
     }
 

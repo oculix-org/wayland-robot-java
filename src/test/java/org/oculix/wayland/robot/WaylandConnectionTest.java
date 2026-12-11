@@ -119,6 +119,28 @@ class WaylandConnectionTest {
         assertTrue(e.getMessage().contains("object 7") && e.getMessage().contains("invalid argument"), e.getMessage());
     }
 
+    /** wl_display.delete_id, as the compositor sends it once it has dropped an object. */
+    private static byte[] deleteId(int id) {
+        return event(WaylandConnection.DISPLAY_ID, 1, new WaylandConnection.Args().uint(id));
+    }
+
+    @Test
+    void anIdTheCompositorReleasedIsUsedAgainFirst() {
+        byte[] stream = concat(List.of(compositorAnnouncing("wl_seat"), deleteId(3)));
+        WaylandConnection c = new WaylandConnection(null, new ByteArrayInputStream(stream), new ByteArrayOutputStream());
+        c.dispatch(c.read());
+        assertEquals(3, c.newId());                     // the sync callback, released
+        assertEquals(4, c.newId());                     // then the next unused one
+    }
+
+    @Test
+    void anIdOfTheCompositorIsNeverTakenByTheClient() {
+        byte[] stream = concat(List.of(compositorAnnouncing("wl_seat"), deleteId(0xFF000001)));
+        WaylandConnection c = new WaylandConnection(null, new ByteArrayInputStream(stream), new ByteArrayOutputStream());
+        c.dispatch(c.read());
+        assertEquals(4, c.newId());
+    }
+
     @Test
     void aClosedConnectionBecomesAnException() {
         assertThrows(WaylandRobotException.class,

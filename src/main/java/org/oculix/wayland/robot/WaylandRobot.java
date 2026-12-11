@@ -14,8 +14,14 @@ import java.io.Closeable;
  * <p>An instance holds a session with the underlying Wayland compositor and must
  * be closed when no longer needed.
  *
- * <p>{@link MutterRobot} shows no dialog. {@link PortalRobot} triggers the portal's
- * consent dialog on first use.
+ * <p>{@link MutterRobot}, {@link KdeRobot} and {@link CosmicRobot} show no dialog.
+ * {@link PortalRobot} triggers the portal's consent dialog on first use.
+ *
+ * <p>On {@link MutterRobot}, {@link KdeRobot} and {@link CosmicRobot}, positions
+ * and capture areas share one unit: a point found in a capture is the point to
+ * click, whatever the display scale. {@link PortalRobot} only guarantees it at a
+ * scale of 100 %: the portal specifies pointer positions in the stream's logical
+ * coordinates and captures are in pixels, and desktops differ on the first point.
  *
  * @see RobotFactory
  */

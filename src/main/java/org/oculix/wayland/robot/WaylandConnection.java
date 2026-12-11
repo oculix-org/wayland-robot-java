@@ -6,11 +6,13 @@ import java.io.FileDescriptor;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.SocketTimeoutException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -51,6 +53,16 @@ final class WaylandConnection implements AutoCloseable {
 
     private static final ByteOrder ORDER = ByteOrder.nativeOrder();
 
+    /** Object ids from this value up are allocated by the compositor, not by the client. */
+    private static final int SERVER_ID_START = 0xFF000000;
+
+    /**
+     * How long a read waits for the compositor. Every wait of this client is for an
+     * answer the compositor gives at once; a compositor that stays silent this long
+     * is not going to answer, and an exception is better than a caller blocked for ever.
+     */
+    private static final int READ_TIMEOUT_MS = 30_000;
+
     /** A global the compositor announces: a protocol it offers, by name and version. */
     static final class Global {
         final int name;
@@ -70,6 +82,8 @@ final class WaylandConnection implements AutoCloseable {
     private final Map<String, Global> globals = new LinkedHashMap<>();
     private final Map<Integer, Consumer<Message>> handlers = new HashMap<>();
     private final int registry;
+    /** Ids the compositor has released with {@code wl_display.delete_id}, to be used again first. */
+    private final ArrayDeque<Integer> freeIds = new ArrayDeque<>();
     private int nextId = 2;
 
     /**
@@ -84,6 +98,7 @@ final class WaylandConnection implements AutoCloseable {
         try {
             AFUNIXSocket s = AFUNIXSocket.newInstance();
             s.connect(AFUNIXSocketAddress.of(path.toFile()));
+            s.setSoTimeout(READ_TIMEOUT_MS);
             return new WaylandConnection(s, s.getInputStream(), s.getOutputStream());
         } catch (IOException e) {
             throw new WaylandRobotException("Cannot connect to the Wayland compositor at " + path, e);
@@ -153,9 +168,19 @@ final class WaylandConnection implements AutoCloseable {
         return id;
     }
 
-    /** Allocates the id of a new client object. */
+    /**
+     * Allocates the id of a new client object: one the compositor has released, if
+     * any, otherwise the next unused one.
+     *
+     * <p>Reusing released ids is what keeps the compositor's table of this client's
+     * objects from growing with every capture and every roundtrip: it holds one slot
+     * per id ever used, and only frees the content of a slot, never the slot.
+     *
+     * @return the id
+     */
     int newId() {
-        return nextId++;
+        Integer released = freeIds.poll();
+        return released != null ? released : nextId++;
     }
 
     /**
@@ -166,6 +191,17 @@ final class WaylandConnection implements AutoCloseable {
      */
     void on(int objectId, Consumer<Message> handler) {
         handlers.put(objectId, handler);
+    }
+
+    /**
+     * Stops routing the events of an object. Needed for an object the compositor
+     * created and this client destroyed: the compositor announces the release of
+     * client ids only.
+     *
+     * @param objectId the object
+     */
+    void off(int objectId) {
+        handlers.remove(objectId);
     }
 
     /**
@@ -231,6 +267,9 @@ final class WaylandConnection implements AutoCloseable {
                 throw new WaylandRobotException("Malformed Wayland message of " + size + " bytes");
             }
             return new Message(object, opcode, ByteBuffer.wrap(readFully(size - 8)).order(ORDER));
+        } catch (SocketTimeoutException e) {
+            throw new WaylandRobotException("The Wayland compositor did not answer within "
+                    + READ_TIMEOUT_MS / 1000 + " s", e);
         } catch (IOException e) {
             throw new WaylandRobotException("Cannot read from the Wayland compositor", e);
         }
@@ -260,7 +299,11 @@ final class WaylandConnection implements AutoCloseable {
                         + ", code " + code + ": " + message);
             }
             if (m.opcode == DISPLAY_EVENT_DELETE_ID) {
-                handlers.remove(m.uint());
+                int id = m.uint();
+                handlers.remove(id);
+                if (Integer.compareUnsigned(id, SERVER_ID_START) < 0 && id != registry) {
+                    freeIds.add(id);
+                }
             }
             return;
         }

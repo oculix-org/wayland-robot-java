@@ -4,8 +4,8 @@ import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.io.IOException;
 import java.io.RandomAccessFile;
+import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -142,8 +142,12 @@ final class WaylandCapture {
             }
             return copyFrame(session, size[0], size[1], format);
         } finally {
-            wayland.send(session, SESSION_DESTROY, new WaylandConnection.Args());
-            wayland.send(source, SOURCE_DESTROY, new WaylandConnection.Args());
+            try {
+                wayland.send(session, SESSION_DESTROY, new WaylandConnection.Args());
+                wayland.send(source, SOURCE_DESTROY, new WaylandConnection.Args());
+            } catch (WaylandRobotException e) {
+                // the connection is gone; the failure that led here says why, and must not be replaced
+            }
         }
     }
 
@@ -204,10 +208,22 @@ final class WaylandCapture {
                     throw new WaylandRobotException("The compositor failed the capture (reason " + result[1] + ")");
                 }
 
-                MappedByteBuffer map = raf.getChannel().map(FileChannel.MapMode.READ_ONLY, 0, bytes);
+                // Read, never map: Java releases a mapping only when the garbage collector
+                // gets to it, and until then the deleted file keeps its pages in the
+                // runtime directory, a memory file system. Captures taken back to back
+                // filled it in seconds, and the compositor then failed on the next one
+                // ("Bad pool size", a SIGBUS on its side).
+                ByteBuffer data = ByteBuffer.allocate(bytes).order(ByteOrder.LITTLE_ENDIAN);
+                FileChannel channel = raf.getChannel();
+                while (data.hasRemaining()) {
+                    if (channel.read(data, data.position()) < 0) {
+                        throw new WaylandRobotException("The frame file ended before its " + bytes + " bytes");
+                    }
+                }
+                data.flip();
                 BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
                 int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
-                map.order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().get(pixels);
+                data.asIntBuffer().get(pixels);
                 toRgb(pixels, format == FORMAT_XBGR8888 || format == FORMAT_ABGR8888);
                 return image;
             }

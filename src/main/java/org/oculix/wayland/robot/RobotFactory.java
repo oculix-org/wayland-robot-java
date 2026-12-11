@@ -1,15 +1,19 @@
 package org.oculix.wayland.robot;
 
+import java.util.Locale;
+
 /**
  * Entry point for the library — creates a {@link WaylandRobot} appropriate to
  * the current session.
  *
- * <p>Picks {@link MutterRobot} on GNOME and {@link CosmicRobot} on COSMIC, neither
- * of which shows a consent dialog, and {@link PortalRobot} on any other desktop
- * session, or on COSMIC when {@code /dev/uinput} is not writable.
+ * <p>Picks {@link MutterRobot} on GNOME, {@link KdeRobot} on KDE Plasma and
+ * {@link CosmicRobot} on COSMIC, none of which shows a consent dialog, and
+ * {@link PortalRobot} on any other desktop session, on KDE Plasma when the
+ * kwin-input helper is not installed, or on COSMIC when {@code /dev/uinput} is
+ * not writable.
  *
  * <p>The system property {@code wayland.robot.engine} forces an engine:
- * {@code mutter}, {@code cosmic} or {@code portal}.
+ * {@code mutter}, {@code kde}, {@code cosmic} or {@code portal}.
  */
 public final class RobotFactory {
 
@@ -30,7 +34,8 @@ public final class RobotFactory {
      *     desktop session, or the chosen backend fails to initialise.
      */
     public static WaylandRobot create() {
-        String forced = System.getProperty(ENGINE_PROPERTY, "").trim().toLowerCase();
+        // Locale.ROOT: under a Turkish locale "COSMIC" would lower-case to "cosmıc", with a dotless i.
+        String forced = System.getProperty(ENGINE_PROPERTY, "").trim().toLowerCase(Locale.ROOT);
         switch (forced) {
             case "mutter":
                 return new MutterRobot();
@@ -134,7 +139,7 @@ public final class RobotFactory {
      *     portal backend (i.e. a Linux desktop session is active).
      */
     public static boolean isSupported() {
-        if (!System.getProperty("os.name", "").toLowerCase().contains("linux")) {
+        if (!System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("linux")) {
             return false;
         }
         String sessionType = System.getenv("XDG_SESSION_TYPE");
