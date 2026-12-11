@@ -55,6 +55,19 @@ public interface WaylandRobot extends Closeable {
     void mouseWheel(int wheelAmt);
 
     /**
+     * Reads where the mouse pointer is, whoever moved it: this robot, the user's
+     * hand or another program.
+     *
+     * @return the position, in the unit {@link #mouseMove} takes
+     * @throws UnsupportedOperationException if this engine cannot read the
+     *     position (the default)
+     * @throws WaylandRobotException if the reading fails
+     */
+    default java.awt.Point pointer() {
+        throw new UnsupportedOperationException("This robot cannot read the pointer position");
+    }
+
+    /**
      * Press a keyboard key by AWT {@code java.awt.event.KeyEvent.VK_*} code.
      */
     void keyPress(int keycode);
@@ -151,6 +164,35 @@ public interface WaylandRobot extends Closeable {
      */
     default java.awt.image.BufferedImage captureWindow(long id) {
         throw new UnsupportedOperationException("This robot cannot capture a window");
+    }
+
+    /**
+     * Reads the text of the clipboard.
+     *
+     * @return the text, or an empty string when the clipboard is empty or holds
+     *     something else than text
+     * @throws UnsupportedOperationException if this engine cannot reach the
+     *     clipboard (the default)
+     * @throws WaylandRobotException if the reading fails
+     */
+    default String clipboard() {
+        throw new UnsupportedOperationException("This robot cannot read the clipboard");
+    }
+
+    /**
+     * Puts a text in the clipboard, for the next paste.
+     *
+     * <p>On {@link KdeRobot} and {@link CosmicRobot} the text is handed over by
+     * this robot each time a program pastes, as Wayland has it: it stays
+     * available until another program copies something, or the robot is closed.
+     *
+     * @param text the new text
+     * @throws UnsupportedOperationException if this engine cannot reach the
+     *     clipboard (the default)
+     * @throws WaylandRobotException if the writing fails
+     */
+    default void setClipboard(String text) {
+        throw new UnsupportedOperationException("This robot cannot write the clipboard");
     }
 
     /**

@@ -63,6 +63,9 @@ final class WaylandConnection implements AutoCloseable {
      */
     private static final int READ_TIMEOUT_MS = 30_000;
 
+    /** The size asked of junixsocket for the buffer that receives file descriptors. */
+    private static final int ANCILLARY_BUFFER_BYTES = 1024;
+
     /** A global the compositor announces: a protocol it offers, by name and version. */
     static final class Global {
         final int name;
@@ -84,6 +87,8 @@ final class WaylandConnection implements AutoCloseable {
     private final int registry;
     /** Ids the compositor has released with {@code wl_display.delete_id}, to be used again first. */
     private final ArrayDeque<Integer> freeIds = new ArrayDeque<>();
+    /** File descriptors the compositor sent beside its events, in arrival order. */
+    private final ArrayDeque<FileDescriptor> receivedFds = new ArrayDeque<>();
     private int nextId = 2;
 
     /**
@@ -99,6 +104,8 @@ final class WaylandConnection implements AutoCloseable {
             AFUNIXSocket s = AFUNIXSocket.newInstance();
             s.connect(AFUNIXSocketAddress.of(path.toFile()));
             s.setSoTimeout(READ_TIMEOUT_MS);
+            // Without this buffer the descriptors the compositor sends are dropped.
+            s.setAncillaryReceiveBufferSize(ANCILLARY_BUFFER_BYTES);
             return new WaylandConnection(s, s.getInputStream(), s.getOutputStream());
         } catch (IOException e) {
             throw new WaylandRobotException("Cannot connect to the Wayland compositor at " + path, e);
@@ -284,8 +291,46 @@ final class WaylandConnection implements AutoCloseable {
                 throw new EOFException("The Wayland compositor closed the connection");
             }
             off += r;
+            if (socket != null) {
+                Collections.addAll(receivedFds, socket.getReceivedFileDescriptors());
+            }
         }
         return buf;
+    }
+
+    /**
+     * Takes the file descriptor an event carries. Descriptors travel beside the
+     * bytes and are handed out in the order they arrived, which is the order of
+     * the events that carry them: the handler of such an event calls this once.
+     *
+     * <p>The caller owns the descriptor and closes it, through a stream.
+     *
+     * @return the descriptor
+     * @throws WaylandRobotException if no descriptor has arrived
+     */
+    FileDescriptor takeFd() {
+        FileDescriptor fd = receivedFds.poll();
+        if (fd == null) {
+            throw new WaylandRobotException("The compositor announced a file descriptor and sent none");
+        }
+        return fd;
+    }
+
+    /**
+     * Lets a read wait without limit. For a thread whose work is to wait for
+     * events that may never come, once the exchanges that are answered at once
+     * are over. Closing the connection from another thread ends such a read.
+     *
+     * @throws WaylandRobotException if the socket refuses
+     */
+    void waitWithoutLimit() {
+        if (socket != null) {
+            try {
+                socket.setSoTimeout(0);
+            } catch (IOException e) {
+                throw new WaylandRobotException("Cannot change the read timeout of the Wayland socket", e);
+            }
+        }
     }
 
     /** Hands an event to its object's handler; display and registry events are handled here. */

@@ -1,6 +1,7 @@
 package org.oculix.wayland.robot;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -42,6 +43,14 @@ class WaylandRobotContractTest {
                 "close()"
         ), bot.calls);
         assertTrue(bot.closed);
+    }
+
+    @Test
+    void whatAnEngineDoesNotOfferSaysSo() {
+        RecordingRobot bot = new RecordingRobot();
+        assertThrows(UnsupportedOperationException.class, bot::pointer);
+        assertThrows(UnsupportedOperationException.class, bot::clipboard);
+        assertThrows(UnsupportedOperationException.class, () -> bot.setClipboard("text"));
     }
 
     private static final class RecordingRobot implements WaylandRobot {
