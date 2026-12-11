@@ -41,11 +41,12 @@ jobs:
 
       # The jar carries the whole kwin-input release, unchanged: the two packages,
       # the source, the licence and the checksums. Setup hands them to the user on
-      # KDE Plasma. The release tag is the one KdeRobot.HELPER_VERSION names.
+      # KDE Plasma. The release tag is the one KdeRobot.HELPER_VERSION names; that
+      # release is built by kwin-input-release.yml.
       - name: Take everything from the kwin-input release into the jar
         env:
           GH_TOKEN: ${{ github.token }}
-          KWIN_INPUT_RELEASE: kwin-input-1.0.0
+          KWIN_INPUT_RELEASE: kwin-input-1.0.0+oculix1
         run: |
           DEST=src/main/resources/META-INF/wayland-robot-java/kwin-input
           mkdir -p "$DEST"

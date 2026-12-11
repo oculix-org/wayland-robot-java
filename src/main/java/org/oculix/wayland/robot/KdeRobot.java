@@ -44,9 +44,10 @@ import java.util.regex.Pattern;
  * ScreenShot2 D-Bus API for captures, {@code org_kde_kwin_fake_input} for mouse and keyboard
  * and KWin scripting for the pointer position. It is a separate program under its own
  * licence (GPL-3.0-or-later), run as a process: none of its code is compiled into this
- * library. The published jar carries its release unchanged (the two packages, the source,
- * the licence, the checksums) so that {@link Setup} can hand them to the user, who decides
- * whether to install it.
+ * library. The published jar carries one release of it (the two packages, the source, the
+ * licence, the checksums) so that {@link Setup} can hand them to the user, who decides
+ * whether to install it. That release is his 1.0.0 with one change, built by this project
+ * from his source: see {@link #HELPER_VERSION}.
  *
  * <p>Windows are listed and brought to the front by the helper too. Closing, minimizing,
  * maximizing and restoring a window, for which it has no command, go through KWin scripts
@@ -216,8 +217,13 @@ public final class KdeRobot implements WaylandRobot {
         return findHelper() != null;
     }
 
-    /** The kwin-input release this library was tried with. Same value in publish-maven-central.yml. */
-    public static final String HELPER_VERSION = "1.0.0";
+    /**
+     * The kwin-input release this library was tried with: the author's 1.0.0 with one change,
+     * which makes shortcuts work on KWin 6.6 and older. The patches are in the
+     * {@code kwin-input} directory of this project and {@code kwin-input-release.yml}
+     * builds the packages. Same value in publish-maven-central.yml.
+     */
+    public static final String HELPER_VERSION = "1.0.0+oculix1";
 
     /** Where that release is published, with the source. */
     public static final String HELPER_RELEASE_URL =

@@ -175,8 +175,9 @@ public final class Setup {
             return EXIT_UNAVAILABLE;
         }
         out.println();
-        out.println("kwin-input " + KdeRobot.HELPER_VERSION + " is a separate program written by SamuelCGilbert,");
-        out.println("licensed GPL-3.0-or-later. This library does not install it: the decision is yours.");
+        out.println("kwin-input is a separate program written by SamuelCGilbert, licensed GPL-3.0-or-later.");
+        out.println("Version " + KdeRobot.HELPER_VERSION + " is his 1.0.0 with one change made by this project, so that");
+        out.println("shortcuts work on KWin 6.6 and older. This library does not install it: the decision is yours.");
         if (!KdeRobot.hasHelperPackages()) {
             out.println("This jar does not carry its packages. They are published, with the source, at");
             out.println();
