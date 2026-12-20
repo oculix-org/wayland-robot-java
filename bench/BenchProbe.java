@@ -54,7 +54,24 @@ public class BenchProbe {
     static volatile Color painted = null;
     static volatile long paintedAt = 0;
 
-    public static void main(String[] args) throws Exception {
+    /**
+     * Runs the bench and always ends the JVM: an exception that left through
+     * {@code main} used to leave the pattern window open, the event thread alive
+     * with it, and bench-probe.sh waiting for a process that never ended.
+     */
+    public static void main(String[] args) {
+        int code = 0;
+        try {
+            run(args);
+        } catch (Throwable t) {
+            t.printStackTrace(System.out);
+            code = 1;
+        }
+        System.out.flush();
+        System.exit(code);
+    }
+
+    private static void run(String[] args) throws Exception {
         int runs = args.length > 0 ? Integer.parseInt(args[0]) : 20;
         int warmup = args.length > 1 ? Integer.parseInt(args[1]) : 3;
         int opens = args.length > 2 ? Integer.parseInt(args[2]) : 5;
