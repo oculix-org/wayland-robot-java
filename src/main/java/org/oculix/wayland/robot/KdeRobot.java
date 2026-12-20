@@ -429,12 +429,8 @@ public final class KdeRobot implements WaylandRobot {
                 x11 = x11.union(device.getDefaultConfiguration().getBounds());
             }
             Rectangle logical = new Rectangle();
-            for (String output : command("outputs").split(";")) {
-                String[] f = output.trim().split(" ");
-                if (f.length >= 5) {
-                    logical = logical.union(new Rectangle((int) Double.parseDouble(f[1]), (int) Double.parseDouble(f[2]),
-                            (int) Double.parseDouble(f[3]), (int) Double.parseDouble(f[4])));
-                }
+            for (Rectangle output : outputRectangles(command("outputs"))) {
+                logical = logical.union(output);
             }
             if (logical.width > 0 && x11.width > 0) {
                 return x11.width / (double) logical.width;
@@ -443,6 +439,50 @@ public final class KdeRobot implements WaylandRobot {
             // fall back to kwinrc
         }
         return -1;
+    }
+
+    /**
+     * Reads kwin-input's answer to {@code outputs}: one record per screen, separated by
+     * semicolons, with the fields name, x, y, width, height and scale separated by spaces,
+     * in KWin's logical coordinates and in KWin's order.
+     *
+     * @param reply the helper's answer
+     * @return the position and size of each screen, in logical coordinates
+     * @throws NumberFormatException if a position or a size is not a number
+     */
+    static List<Rectangle> outputRectangles(String reply) {
+        List<Rectangle> outputs = new ArrayList<>();
+        for (String output : reply.split(";")) {
+            String[] f = output.trim().split(" ");
+            if (f.length >= 5) {
+                outputs.add(new Rectangle((int) Double.parseDouble(f[1]), (int) Double.parseDouble(f[2]),
+                        (int) Double.parseDouble(f[3]), (int) Double.parseDouble(f[4])));
+            }
+        }
+        return outputs;
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * <p>The screens come in KWin's order, which names no primary one, in X11 coordinates:
+     * the unit of captures and of the pointer.
+     *
+     * @throws WaylandRobotException if kwin-input does not answer, or lists a screen with a
+     *     field that is not a number
+     */
+    @Override
+    public List<Rectangle> screens() {
+        double s = xwaylandScale();
+        List<Rectangle> screens = new ArrayList<>();
+        try {
+            for (Rectangle output : outputRectangles(command("outputs"))) {
+                screens.add(toX11(output.x, output.y, output.width, output.height, s));
+            }
+        } catch (NumberFormatException e) {
+            throw new WaylandRobotException("kwin-input listed a screen with a field that is not a number", e);
+        }
+        return screens;
     }
 
     private double readXwaylandScale() {
@@ -485,16 +525,39 @@ public final class KdeRobot implements WaylandRobot {
             int width;
             int height;
             int stride;
+            int format;
             try {
                 width = Integer.parseInt(meta[0]);
                 height = Integer.parseInt(meta[1]);
                 stride = Integer.parseInt(meta[2]);
+                format = Integer.parseInt(meta[3]);
             } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
                 throw new WaylandRobotException("kwin-input capture answered \"" + reply
-                        + "\" instead of width, height and stride", e);
+                        + "\" instead of width, height, stride and format", e);
             }
+            // KWin returns the pixels in a QImage format, which kwin-input passes on.
+            // Formats 4, 5, 6 (RGB32, ARGB32, ARGB32_Premultiplied) store B,G,R,x bytes:
+            // 0xxxRRGGBB read little endian. Formats 16, 17, 18 (RGBX8888, RGBA8888,
+            // RGBA8888_Premultiplied) store R,G,B,x bytes: 0xRRGGBBxx read big endian.
+            ByteOrder order;
+            switch (format) {
+                case 4:
+                case 5:
+                case 6:
+                    order = ByteOrder.LITTLE_ENDIAN;
+                    break;
+                case 16:
+                case 17:
+                case 18:
+                    order = ByteOrder.BIG_ENDIAN;
+                    break;
+                default:
+                    throw new WaylandRobotException("KWin returned a capture in QImage format " + format
+                            + ", which is none of the 32-bit formats read here (4, 5, 6, 16, 17, 18)");
+            }
+            int shift = order == ByteOrder.BIG_ENDIAN ? 8 : 0;
             byte[] data = Files.readAllBytes(file);
-            ByteBuffer buffer = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN);
+            ByteBuffer buffer = ByteBuffer.wrap(data).order(order);
             // The captured image covers lx * f .. (lx + lw) * f, f = width / lw. Map
             // the requested X11 area into it (f == s unless outputs differ in scale).
             double f = width / (double) lw;
@@ -514,7 +577,7 @@ public final class KdeRobot implements WaylandRobot {
                     ints.get(pixels, y * rect.width, rect.width);
                 }
                 for (int i = 0; i < pixels.length; i++) {
-                    pixels[i] &= 0xffffff;
+                    pixels[i] = (pixels[i] >>> shift) & 0xffffff;
                 }
                 return image;
             }
@@ -523,8 +586,7 @@ public final class KdeRobot implements WaylandRobot {
                 int sy = Math.min(height - 1, (int) Math.round(offsetY + y * step));
                 for (int x = 0; x < rect.width; x++) {
                     int sx = Math.min(width - 1, (int) Math.round(offsetX + x * step));
-                    // BGRA little endian = 0xAARRGGBB as an int
-                    row[x] = buffer.getInt(sy * stride + sx * 4) & 0xffffff;
+                    row[x] = (buffer.getInt(sy * stride + sx * 4) >>> shift) & 0xffffff;
                 }
                 image.setRGB(0, y, rect.width, 1, row, 0, rect.width);
             }
