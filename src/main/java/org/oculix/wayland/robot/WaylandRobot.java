@@ -94,6 +94,19 @@ public interface WaylandRobot extends Closeable {
     }
 
     /**
+     * Lists the screens of the desktop, each with where it sits on the desktop
+     * and its size, in the unit {@link #mouseMove} and
+     * {@link #createScreenCapture} take. A point of the desktop belongs to one
+     * screen; the same call works on every desktop.
+     *
+     * @return one rectangle per screen, the primary one first where the desktop
+     *     has one; empty if this engine cannot tell (the default)
+     */
+    default java.util.List<java.awt.Rectangle> screens() {
+        return java.util.List.of();
+    }
+
+    /**
      * Lists the open windows of the session. The same call works on every
      * desktop; an engine that cannot see the windows returns an empty list.
      *
