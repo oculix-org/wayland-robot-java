@@ -24,7 +24,12 @@ import com.sun.jna.Pointer;
  * <p>The pointer reports absolute coordinates, the way a virtualisation tablet
  * does, mapped onto a {@code width} x {@code height} desktop: {@link #mouseMove}
  * lands on the requested pixel. With several monitors, how the compositor spreads
- * that range over them is its own decision.
+ * that range over them is its own decision: COSMIC spreads it over the monitor
+ * that holds the pointer, and over no other.
+ *
+ * <p>A second form, kept inside this library, is a plain mouse that reports
+ * movements: the only thing that takes COSMIC's pointer from one monitor to
+ * another. {@link CosmicRobot} uses both.
  *
  * <p>It needs write access to {@code /dev/uinput}, which a default system gives
  * to root only. {@code Setup install} prints the commands an administrator can
@@ -57,6 +62,8 @@ public final class UinputPointer implements AutoCloseable {
     static final int EV_REL = 2;
     static final int EV_ABS = 3;
     static final int SYN_REPORT = 0;
+    static final int REL_X = 0;
+    static final int REL_Y = 1;
     static final int REL_WHEEL = 8;
     static final int ABS_X = 0;
     static final int ABS_Y = 1;
@@ -88,6 +95,8 @@ public final class UinputPointer implements AutoCloseable {
 
     private final int width;
     private final int height;
+    /** {@code true} for the mouse that reports movements, {@code false} for the one that reports positions. */
+    private final boolean relative;
     private final int pointer;
     /**
      * The bytes of one event, written again for each: a pointer sends three events per
@@ -116,30 +125,62 @@ public final class UinputPointer implements AutoCloseable {
      *     the kernel refuses the device
      */
     public UinputPointer(int width, int height) {
-        if (width < 1 || height < 1) {
+        this(width, height, false);
+    }
+
+    /**
+     * Creates a virtual mouse that reports movements, as a mouse on a desk does,
+     * and no position: the device of the kernel's own uinput example, a left
+     * button and the two relative axes.
+     *
+     * <p>How far the pointer goes for one movement is the compositor's decision:
+     * it applies the user's pointer speed and acceleration to it.
+     *
+     * @return the mouse; {@link #moveBy} is its one use
+     * @throws WaylandRobotException if {@code /dev/uinput} cannot be opened or
+     *     the kernel refuses the device
+     */
+    static UinputPointer relative() {
+        return new UinputPointer(0, 0, true);
+    }
+
+    private UinputPointer(int width, int height, boolean relative) {
+        if (!relative && (width < 1 || height < 1)) {
             throw new IllegalArgumentException("Desktop size must be positive: " + width + "x" + height);
         }
         this.width = width;
         this.height = height;
+        this.relative = relative;
         this.event = new Memory(2L * Native.LONG_SIZE + 8);
         int ptr = -1;
         try {
-            ptr = open("pointer");
-            enable(ptr, UI_SET_EVBIT, EV_SYN);
-            enable(ptr, UI_SET_EVBIT, EV_KEY);
-            enable(ptr, UI_SET_EVBIT, EV_REL);
-            enable(ptr, UI_SET_EVBIT, EV_ABS);
-            enable(ptr, UI_SET_KEYBIT, EvdevCodes.BTN_LEFT);
-            enable(ptr, UI_SET_KEYBIT, EvdevCodes.BTN_RIGHT);
-            enable(ptr, UI_SET_KEYBIT, EvdevCodes.BTN_MIDDLE);
-            enable(ptr, UI_SET_RELBIT, REL_WHEEL);
-            enable(ptr, UI_SET_ABSBIT, ABS_X);
-            enable(ptr, UI_SET_ABSBIT, ABS_Y);
-            ioctl(ptr, UI_ABS_SETUP, absSetup(ABS_X, width - 1), "UI_ABS_SETUP x");
-            ioctl(ptr, UI_ABS_SETUP, absSetup(ABS_Y, height - 1), "UI_ABS_SETUP y");
-            ioctl(ptr, UI_DEV_SETUP, setup("wayland-robot-java pointer", 0x0001), "UI_DEV_SETUP pointer");
-            ioctl(ptr, UI_DEV_CREATE, 0, "UI_DEV_CREATE pointer");
-
+            if (relative) {
+                ptr = open("mouse");
+                enable(ptr, UI_SET_EVBIT, EV_SYN);
+                enable(ptr, UI_SET_EVBIT, EV_KEY);
+                enable(ptr, UI_SET_EVBIT, EV_REL);
+                enable(ptr, UI_SET_KEYBIT, EvdevCodes.BTN_LEFT);
+                enable(ptr, UI_SET_RELBIT, REL_X);
+                enable(ptr, UI_SET_RELBIT, REL_Y);
+                ioctl(ptr, UI_DEV_SETUP, setup("wayland-robot-java mouse", 0x0002), "UI_DEV_SETUP mouse");
+                ioctl(ptr, UI_DEV_CREATE, 0, "UI_DEV_CREATE mouse");
+            } else {
+                ptr = open("pointer");
+                enable(ptr, UI_SET_EVBIT, EV_SYN);
+                enable(ptr, UI_SET_EVBIT, EV_KEY);
+                enable(ptr, UI_SET_EVBIT, EV_REL);
+                enable(ptr, UI_SET_EVBIT, EV_ABS);
+                enable(ptr, UI_SET_KEYBIT, EvdevCodes.BTN_LEFT);
+                enable(ptr, UI_SET_KEYBIT, EvdevCodes.BTN_RIGHT);
+                enable(ptr, UI_SET_KEYBIT, EvdevCodes.BTN_MIDDLE);
+                enable(ptr, UI_SET_RELBIT, REL_WHEEL);
+                enable(ptr, UI_SET_ABSBIT, ABS_X);
+                enable(ptr, UI_SET_ABSBIT, ABS_Y);
+                ioctl(ptr, UI_ABS_SETUP, absSetup(ABS_X, width - 1), "UI_ABS_SETUP x");
+                ioctl(ptr, UI_ABS_SETUP, absSetup(ABS_Y, height - 1), "UI_ABS_SETUP y");
+                ioctl(ptr, UI_DEV_SETUP, setup("wayland-robot-java pointer", 0x0001), "UI_DEV_SETUP pointer");
+                ioctl(ptr, UI_DEV_CREATE, 0, "UI_DEV_CREATE pointer");
+            }
         } catch (RuntimeException e) {
             release(ptr);
             throw e;
@@ -156,11 +197,38 @@ public final class UinputPointer implements AutoCloseable {
      *
      * @param x the column, from 0
      * @param y the row, from 0
+     * @throws IllegalStateException on the mouse that reports movements
      */
     public synchronized void mouseMove(int x, int y) {
         ensureOpen();
+        if (relative) {
+            throw new IllegalStateException("This mouse reports movements, not positions");
+        }
         emit(EV_ABS, ABS_X, clamp(x, width));
         emit(EV_ABS, ABS_Y, clamp(y, height));
+        emit(EV_SYN, SYN_REPORT, 0);
+    }
+
+    /**
+     * Moves the pointer by a distance, from where it is. The compositor applies
+     * the user's pointer speed and acceleration: the pointer may travel more or
+     * less than asked.
+     *
+     * @param dx the movement to the right, in the units of a mouse; negative to the left
+     * @param dy the movement down; negative up
+     * @throws IllegalStateException on the mouse that reports positions
+     */
+    synchronized void moveBy(int dx, int dy) {
+        ensureOpen();
+        if (!relative) {
+            throw new IllegalStateException("This mouse reports positions, not movements");
+        }
+        if (dx != 0) {
+            emit(EV_REL, REL_X, dx);
+        }
+        if (dy != 0) {
+            emit(EV_REL, REL_Y, dy);
+        }
         emit(EV_SYN, SYN_REPORT, 0);
     }
 
