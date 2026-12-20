@@ -2,7 +2,7 @@ package org.oculix.wayland.robot;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.awt.Point;
 import java.io.ByteArrayInputStream;
@@ -61,7 +61,7 @@ class WaylandCaptureTest {
                 message(3, 0, new WaylandConnection.Args().uint(0)));
         WaylandConnection wayland = new WaylandConnection(null,
                 new ByteArrayInputStream(concat(announced, concat(events))), sent);
-        WaylandCapture capture = new WaylandCapture(wayland, OUTPUT);
+        WaylandCapture capture = new WaylandCapture(wayland);
         sent.reset();
         return capture;
     }
@@ -76,9 +76,9 @@ class WaylandCaptureTest {
                 message(CURSOR, 2, new WaylandConnection.Args().uint(640).uint(400)),  // position
                 message(SYNC, 0, new WaylandConnection.Args().uint(0)));
 
-        assertEquals(new Point(640, 400), capture.pointerPosition(POINTER));
+        assertEquals(new Point(640, 400), capture.pointerPosition(POINTER, OUTPUT));
 
-        // A source for the output, a cursor session on it for the pointer, one
+        // A source for the output asked about, a cursor session on it for the pointer, one
         // roundtrip, then both destroyed.
         assertArrayEquals(concat(
                 message(OUTPUT_SOURCES, 0, new WaylandConnection.Args().uint(SOURCE).uint(OUTPUT)),
@@ -89,19 +89,19 @@ class WaylandCaptureTest {
     }
 
     @Test
-    void aPointerTheCompositorGivesNoPositionForIsAnError() {
+    void aPointerTheCompositorGivesNoPositionForIsNotOnTheOutput() {
         WaylandCapture capture = captureAgainst(new ByteArrayOutputStream(),
                 message(SYNC, 0, new WaylandConnection.Args().uint(0)));
-        assertThrows(WaylandRobotException.class, () -> capture.pointerPosition(POINTER));
+        assertNull(capture.pointerPosition(POINTER, OUTPUT));
     }
 
     @Test
-    void aPointerThatLeftTheOutputIsAnError() {
+    void aPointerThatLeftTheOutputIsNotOnIt() {
         WaylandCapture capture = captureAgainst(new ByteArrayOutputStream(),
                 message(CURSOR, 2, new WaylandConnection.Args().uint(10).uint(10)),    // position
                 message(CURSOR, 1, new WaylandConnection.Args()),                      // leave
                 message(SYNC, 0, new WaylandConnection.Args().uint(0)));
-        assertThrows(WaylandRobotException.class, () -> capture.pointerPosition(POINTER));
+        assertNull(capture.pointerPosition(POINTER, OUTPUT));
     }
 
     @Test

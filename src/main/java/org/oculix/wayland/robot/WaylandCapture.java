@@ -57,15 +57,13 @@ final class WaylandCapture {
     private static final int FORMAT_ABGR8888 = 0x34324241;   // "AB24"
 
     private final WaylandConnection wayland;
-    private final int output;
     private final int shm;
     private final int copyManager;
     private final int outputSources;
     private final int windowSources;
 
-    WaylandCapture(WaylandConnection wayland, int output) {
+    WaylandCapture(WaylandConnection wayland) {
         this.wayland = wayland;
-        this.output = output;
         this.shm = wayland.bind("wl_shm", 1);
         this.copyManager = wayland.bind("ext_image_copy_capture_manager_v1", 1);
         this.outputSources = wayland.bind("ext_output_image_capture_source_manager_v1", 1);
@@ -75,11 +73,12 @@ final class WaylandCapture {
     }
 
     /**
-     * Captures the whole output.
+     * Captures one whole output.
      *
+     * @param output the {@code wl_output} to capture
      * @return the screen, in output pixels
      */
-    BufferedImage screen() {
+    BufferedImage screen(int output) {
         int source = wayland.newId();
         wayland.send(outputSources, SOURCE_MANAGER_CREATE_SOURCE,
                 new WaylandConnection.Args().uint(source).uint(output));
@@ -104,7 +103,7 @@ final class WaylandCapture {
     }
 
     /**
-     * Reads where the pointer is on the output, whoever moved it.
+     * Reads where the pointer is on one output, whoever moved it.
      *
      * <p>The protocol has a cursor session, made to draw the cursor over a
      * capture: it reports the position of the cursor's hotspot, in the pixels of
@@ -113,11 +112,11 @@ final class WaylandCapture {
      * for every move of the mouse, which nobody reads between two calls.
      *
      * @param pointer a {@code wl_pointer} of the seat
-     * @return the position, in output pixels
-     * @throws WaylandRobotException if the compositor gives no position: the
-     *     pointer is on another output
+     * @param output the {@code wl_output} to ask about
+     * @return the position, in the pixels of that output; {@code null} when the
+     *     compositor gives none: the pointer is on another output
      */
-    Point pointerPosition(int pointer) {
+    Point pointerPosition(int pointer, int output) {
         int source = wayland.newId();
         wayland.send(outputSources, SOURCE_MANAGER_CREATE_SOURCE,
                 new WaylandConnection.Args().uint(source).uint(output));
@@ -138,11 +137,7 @@ final class WaylandCapture {
         wayland.roundtrip();
         wayland.send(cursor, CURSOR_DESTROY, new WaylandConnection.Args());
         wayland.send(source, SOURCE_DESTROY, new WaylandConnection.Args());
-        if (!known[0]) {
-            throw new WaylandRobotException("The compositor did not say where the pointer is:"
-                    + " it is not on the output this robot works with");
-        }
-        return new Point(position[0], position[1]);
+        return known[0] ? new Point(position[0], position[1]) : null;
     }
 
     private BufferedImage capture(int source) {
