@@ -52,6 +52,12 @@ final class CosmicToplevels {
         boolean minimized;
         boolean activated;
         boolean closed;
+        /**
+         * The {@code wl_output} the bounds are relative to; 0 until the compositor
+         * has placed the window. The compositor gives a window's position from the
+         * corner of an output it is on, not from the corner of the desktop.
+         */
+        int output;
         final Rectangle bounds = new Rectangle();
 
         Toplevel(long id, int foreign, int cosmic) {
@@ -154,7 +160,9 @@ final class CosmicToplevels {
                 break;
             }
             case COSMIC_GEOMETRY:
-                m.uint();   // output
+                // One event per output the window is on, each relative to that output:
+                // the output and the bounds are kept together, the last pair received.
+                t.output = m.uint();
                 t.bounds.setBounds(m.uint(), m.uint(), m.uint(), m.uint());
                 break;
             default:
@@ -167,7 +175,21 @@ final class CosmicToplevels {
     }
 
     /**
-     * Lists the open windows, up to date.
+     * The output a window's bounds are relative to.
+     *
+     * @param id the window id from {@link #windows()}
+     * @return the {@code wl_output} object, or 0 if the window is not open or the
+     *     compositor has not placed it yet
+     */
+    int outputOf(long id) {
+        Toplevel t = find(id);
+        return t == null ? 0 : t.output;
+    }
+
+    /**
+     * Lists the open windows, up to date. Their bounds are in the compositor's
+     * logical coordinates and relative to an output, the one {@link #outputOf}
+     * gives.
      *
      * @return the windows, in the order the compositor announced them
      */
