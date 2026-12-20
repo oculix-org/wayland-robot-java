@@ -103,6 +103,27 @@ class WaylandConnectionTest {
     }
 
     @Test
+    void anInterfaceAnnouncedTwiceKeepsBothGlobalsAndEitherCanBeBound() {
+        ByteArrayOutputStream sent = new ByteArrayOutputStream();
+        WaylandConnection c = new WaylandConnection(null, new ByteArrayInputStream(
+                compositorAnnouncing("wl_output", "wl_seat", "wl_output")), sent);
+        List<WaylandConnection.Global> screens = c.globals("wl_output");
+        assertEquals(2, screens.size());
+        assertEquals(10, screens.get(0).name);
+        assertEquals(12, screens.get(1).name);
+        assertEquals(10, c.globals().get("wl_output").name);   // by name alone: the first one
+        assertTrue(c.globals("zwlr_virtual_pointer_manager_v1").isEmpty());
+
+        sent.reset();
+        int id = c.bind(screens.get(1), 2);
+        assertEquals(4, id);
+        ByteBuffer b = ByteBuffer.wrap(sent.toByteArray()).order(ORDER);
+        assertEquals(2, b.getInt());                    // the registry
+        b.getInt();                                     // size and opcode
+        assertEquals(12, b.getInt());                   // the second screen's global name
+    }
+
+    @Test
     void bindingAnAbsentProtocolSaysWhichOne() {
         WaylandConnection c = new WaylandConnection(null, new ByteArrayInputStream(compositorAnnouncing("wl_seat")),
                 new ByteArrayOutputStream());
