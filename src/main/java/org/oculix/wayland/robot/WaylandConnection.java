@@ -13,9 +13,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
@@ -82,7 +84,13 @@ final class WaylandConnection implements AutoCloseable {
     private final AFUNIXSocket socket;
     private final InputStream in;
     private final OutputStream out;
+    /** The first global announced for each interface. */
     private final Map<String, Global> globals = new LinkedHashMap<>();
+    /**
+     * Every global, in announcement order. An interface can be announced several
+     * times: {@code wl_output} is, once per screen.
+     */
+    private final List<Global> announced = new ArrayList<>();
     private final Map<Integer, Consumer<Message>> handlers = new HashMap<>();
     private final int registry;
     /** Ids the compositor has released with {@code wl_display.delete_id}, to be used again first. */
@@ -150,14 +158,33 @@ final class WaylandConnection implements AutoCloseable {
     /**
      * Lists the protocols the compositor offers, in announcement order.
      *
-     * @return interface name to global
+     * @return interface name to global; for an interface announced several times,
+     *     the first one
      */
     Map<String, Global> globals() {
         return Collections.unmodifiableMap(globals);
     }
 
     /**
-     * Binds a global, creating the client object that speaks its protocol.
+     * Lists every global of one interface, in announcement order. Most interfaces
+     * are announced once; {@code wl_output} is announced once per screen.
+     *
+     * @param iface the interface name
+     * @return the globals; empty when the compositor does not offer the interface
+     */
+    List<Global> globals(String iface) {
+        List<Global> found = new ArrayList<>();
+        for (Global g : announced) {
+            if (g.iface.equals(iface)) {
+                found.add(g);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Binds a global, creating the client object that speaks its protocol. For an
+     * interface announced several times, this binds the first one.
      *
      * @param iface the interface name, such as {@code wl_seat}
      * @param version the highest version this client understands
@@ -169,9 +196,20 @@ final class WaylandConnection implements AutoCloseable {
         if (g == null) {
             throw new WaylandRobotException("The compositor does not offer " + iface);
         }
+        return bind(g, version);
+    }
+
+    /**
+     * Binds one global among those of its interface.
+     *
+     * @param global a global from {@link #globals(String)}
+     * @param version the highest version this client understands
+     * @return the new object id
+     */
+    int bind(Global global, int version) {
         int id = newId();
-        send(registry, REGISTRY_BIND, new Args().uint(g.name).string(iface)
-                .uint(Math.min(version, g.version)).uint(id));
+        send(registry, REGISTRY_BIND, new Args().uint(global.name).string(global.iface)
+                .uint(Math.min(version, global.version)).uint(id));
         return id;
     }
 
@@ -357,10 +395,17 @@ final class WaylandConnection implements AutoCloseable {
                 int name = m.uint();
                 String iface = m.string();
                 int version = m.uint();
-                globals.putIfAbsent(iface, new Global(name, iface, version));
+                Global global = new Global(name, iface, version);
+                announced.add(global);
+                globals.putIfAbsent(iface, global);
             } else if (m.opcode == REGISTRY_EVENT_GLOBAL_REMOVE) {
                 int name = m.uint();
+                announced.removeIf(g -> g.name == name);
                 globals.values().removeIf(g -> g.name == name);
+                // Another global of the same interface may remain: it becomes the first.
+                for (Global g : announced) {
+                    globals.putIfAbsent(g.iface, g);
+                }
             }
             return;
         }
