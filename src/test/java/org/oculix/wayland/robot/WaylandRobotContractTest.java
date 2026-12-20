@@ -51,6 +51,9 @@ class WaylandRobotContractTest {
         assertThrows(UnsupportedOperationException.class, bot::pointer);
         assertThrows(UnsupportedOperationException.class, bot::clipboard);
         assertThrows(UnsupportedOperationException.class, () -> bot.setClipboard("text"));
+        // Screens and windows are lists: an engine that cannot tell gives an empty one.
+        assertTrue(bot.screens().isEmpty());
+        assertTrue(bot.windows().isEmpty());
     }
 
     private static final class RecordingRobot implements WaylandRobot {
