@@ -55,7 +55,21 @@ kill "$WEV" 2>/dev/null || true
 
 # wev prints each event once per wl_pointer or wl_keyboard object: count distinct serials
 CLICKS=$(grep -o "serial: [0-9]*; time: [0-9]*; button: 272 (left), state: 1" wev.log | sort -u | wc -l)
-KEYS=$(grep -o "serial: [0-9]*; time: [0-9]*; key: 38; state: 1" wev.log | sort -u | wc -l)
+# A key is counted by the symbol it types, not by its key code: "a" is code 38 on
+# a real keyboard, and whatever the engine's own layout gives it on a virtual one
+# (9 with CosmicRobot, whose 20 keys this script used to report as 0). wev prints
+# the symbol on the line after the event.
+KEYS=$(awk '
+    /wl_keyboard\] key: serial:/ {
+        pressed = /state: 1/
+        serial = $0; sub(/.*serial: /, "", serial); sub(/;.*/, "", serial)
+        fresh = pressed && !(serial in seen)
+        if (pressed) seen[serial] = 1
+        next
+    }
+    fresh && /sym: a +\(97\)/ { n++ }
+    { fresh = 0 }
+    END { print n + 0 }' wev.log)
 CAPTURES=$(grep -o "captures passed = [0-9]*" bench.log | grep -o "[0-9]*$" || echo 0)
 
 {
