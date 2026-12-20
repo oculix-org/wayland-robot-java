@@ -42,6 +42,19 @@ class KdeRobotTest {
     }
 
     @Test
+    void theScreensAreReadFromTheOutputsAnswerInItsOrder() {
+        // kwin-input: "name x y w h scale;..." in logical coordinates
+        List<Rectangle> screens = KdeRobot.outputRectangles("Virtual-1 0 0 1920 1080 1;Virtual-2 1920 0 1280 720 1");
+        assertEquals(List.of(new Rectangle(0, 0, 1920, 1080), new Rectangle(1920, 0, 1280, 720)), screens);
+    }
+
+    @Test
+    void anOutputsAnswerWithoutScreenListsNone() {
+        assertTrue(KdeRobot.outputRectangles("").isEmpty());
+        assertTrue(KdeRobot.outputRectangles("Virtual-1 0 0").isEmpty());   // a record cut short
+    }
+
+    @Test
     void logicalBoundsBecomeX11BoundsEdgeByEdge() {
         assertEquals(new Rectangle(10, 20, 800, 600), KdeRobot.toX11(10, 20, 800, 600, 1));
         // 10 * 1.25 = 12.5 and 810 * 1.25 = 1012.5 both round up: the width stays 1000.
