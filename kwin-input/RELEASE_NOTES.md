@@ -1,17 +1,29 @@
-**kwin-input 1.0.0 with one change.** kwin-input is the [helper](https://github.com/SamuelCGilbert/kwin-input) written by @SamuelCGilbert that sends keyboard and mouse input and takes screenshots on KDE Plasma 6 (Wayland) through KWin, without root and without uinput. These are not his packages: they are built in this repository from his 1.0.0 source, with the change described below, for the KDE Plasma support of wayland-robot-java.
+## Keyboard shortcuts on KDE Plasma 6
 
-**What changed, on 2026-12-11.** On KWin 6.6 and older, a shortcut such as Ctrl+A typed a plain "a": KWin resets the modifiers each time a key is sent by symbol. A modifier key, and any key pressed while a modifier is held, is now sent by key code, which is looked up in the compositor's keymap for the active layout. Three files changed: `kwin-input.c`, `kwin-query.c` and `kwin-query.h`. The change was tried on KWin 6.6.4 with a QWERTY and an AZERTY layout; it has not been tried on KWin 6.7 or newer, where KWin no longer resets the modifiers. It was offered to the author as well.
+This is the OculiX build of [Sam Gilbert’s kwin-input 1.0.0](https://github.com/SamuelCGilbert/kwin-input). It provides keyboard and mouse input and screen capture for wayland-robot-java on KDE Plasma. Please report issues with these packages in this repository.
 
-| File | What it is |
+### Changes from upstream
+
+- Use key codes from the active keyboard layout to preserve modifiers on older KWin versions.
+- Press and release Shift when a shortcut needs it, for example `ctrl+T` or `ctrl+plus`.
+- Check a modified shortcut before sending it. When KWin provides a keymap and supports key codes, a symbol that cannot be mapped directly or with Shift causes the command to fail before any key in the shortcut is pressed. This avoids leaving Ctrl held down.
+
+The patched executable was tested on KDE neon with KWin 6.8.1. The checks covered `ctrl+a`, `ctrl+plus`, `ctrl+T` and rejection of `ctrl+Greek_alpha` on a layout without that symbol. Normal typing resumed after the rejected shortcut. This revision still needs testing on older KWin versions.
+
+### Downloads
+
+| File | Contents |
 |---|---|
-| `kwin-input_1.0.0+oculix1_amd64.deb` | package for Ubuntu 24.04 or newer, KDE neon, Debian 13 |
-| `kwin-input-1.0.0+oculix1-1.fc43.x86_64.rpm` | package for Fedora 43 or newer |
-| `kwin-input-1.0.0+oculix1-source.tar.gz` | the corresponding source: the 1.0.0 source with the two patches applied |
-| `kwin-input-1.0.0+oculix1-LICENSE.txt` | its license, GPL-3.0 |
-| `SHA256SUMS` | checksums of the four files above |
+| `kwin-input_1.0.0+oculix1_amd64.deb` | Debian package built on Ubuntu 24.04 |
+| `kwin-input-1.0.0+oculix1-1.fc43.x86_64.rpm` | RPM built on Fedora 43 |
+| `kwin-input-1.0.0+oculix1-source.tar.gz` | Corresponding source with the OculiX changes applied |
+| `kwin-input-1.0.0+oculix1-LICENSE.txt` | GNU General Public License, version 3 |
+| `SHA256SUMS` | SHA-256 checksums for the four files above |
 
-**How they are built.** The workflow [`kwin-input-release.yml`](https://github.com/oculix-org/wayland-robot-java/blob/kwin-input-1.0.0%2Boculix1/.github/workflows/kwin-input-release.yml) takes the source archive of the [kwin-input-1.0.0](https://github.com/oculix-org/wayland-robot-java/releases/tag/kwin-input-1.0.0) release, the unmodified copy kept here, checks it against its checksums, applies the two patches of the [`kwin-input/`](https://github.com/oculix-org/wayland-robot-java/tree/kwin-input-1.0.0%2Boculix1/kwin-input) directory and builds the packages with the author's own recipe, in an Ubuntu 24.04 and a Fedora 43 container.
+Install the package for your distribution and sign out and back in so KWin reads the desktop entry. Any program able to run the installed helper can send input and capture the screen.
 
-**License.** kwin-input is licensed GPL-3.0-or-later by its author, and so is this modified copy. `fake-input.xml`, inside the source archive, comes from KDE's plasma-wayland-protocols (LGPL-2.1-or-later) and is unchanged. wayland-robot-java itself stays under Apache-2.0: it runs kwin-input as a separate program and contains none of its code.
+### Source and license
 
-All credit for kwin-input goes to its author, @SamuelCGilbert. Questions about this build belong in this repository; questions about the tool itself belong in [his repository](https://github.com/SamuelCGilbert/kwin-input).
+The [build workflow](https://github.com/oculix-org/wayland-robot-java/blob/kwin-input-1.0.0%2Boculix1/.github/workflows/kwin-input-release.yml) verifies the [original archive](https://github.com/oculix-org/wayland-robot-java/releases/tag/kwin-input-1.0.0) and applies the [two patches](https://github.com/oculix-org/wayland-robot-java/tree/kwin-input-1.0.0%2Boculix1/kwin-input). For the complete helper source, use the named source tarball above. GitHub’s automatic archives contain the Java repository.
+
+Credit for kwin-input goes to @SamuelCGilbert. The modified helper retains GPL-3.0-or-later. KDE’s `fake-input.xml` remains under LGPL-2.1-or-later.
