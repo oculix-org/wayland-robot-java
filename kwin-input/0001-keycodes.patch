@@ -1,25 +1,28 @@
 --- a/kwin-input.c
 +++ b/kwin-input.c
-@@ -12,6 +12,8 @@
+@@ -12,6 +12,10 @@
  //   key COMBO...        press and release, e.g. ctrl+shift+Tab, Escape, super
  //   keydown COMBO       press only
  //   keyup COMBO         release only
-+//                       (a modifier, and any key pressed while one is held, is sent
-+//                       by key code so that shortcuts work on KWin before 6.7 too)
++//                       (a combination with a modifier is sent by key code, so
++//                       that shortcuts work on KWin before 6.7 too; it fails,
++//                       and sends nothing, when the active layout lacks one of
++//                       its keys)
  //   type TEXT           type text (characters must exist in the keyboard layout)
  //   click BUTTON        left|middle|right|back|forward or 1-9
  //   mousedown BUTTON / mouseup BUTTON
-@@ -41,7 +43,9 @@
+@@ -41,7 +45,9 @@
  #include <stdlib.h>
  #include <string.h>
  #include <strings.h>
+-#include <time.h>
 +#include <sys/mman.h>
- #include <time.h>
++#include <time.h>
 +#include <unistd.h>
  #include <wayland-client.h>
  #include <xkbcommon/xkbcommon.h>
  
-@@ -61,6 +65,74 @@
+@@ -61,6 +67,74 @@
    }
  }
  
@@ -94,7 +97,7 @@
  static void global(void *data, struct wl_registry *reg, uint32_t name,
                     const char *iface, uint32_t version) {
    (void)data;
-@@ -68,6 +140,11 @@
+@@ -68,6 +142,11 @@
      fake_version = version < 6 ? version : 6;
      fake = wl_registry_bind(reg, name, &org_kde_kwin_fake_input_interface,
                              fake_version);
@@ -106,7 +109,7 @@
    }
  }
  static void global_remove(void *d, struct wl_registry *r, uint32_t n) {
-@@ -114,6 +191,88 @@
+@@ -114,6 +193,135 @@
    return true;
  }
  
@@ -115,9 +118,11 @@
 +// modifiers and nothing else: a Ctrl held at that moment is dropped, and a
 +// Ctrl sent by symbol does not stay down (keyboard_keysym in KWin's
 +// fakeinputbackend.cpp). "key ctrl+a" then types an "a". A key given by its
-+// code is a plain key press on every version. So a modifier goes by code, and
-+// so does any key pressed while a modifier is held; a symbol the layout has no
-+// key for still goes by symbol.
++// code is a plain key press on every version. So a combination with a modifier
++// goes by code, key by key, when the active layout has a key for each of its
++// symbols. When it has not, nothing is sent and the command fails: on KWin
++// 6.8.1 and 6.8.4, a Ctrl stays down after a key the layout does not have was
++// sent by symbol.
 +
 +// The usual key of a modifier, when the keymap does not say. Alt_R falls back
 +// on the left Alt: on many layouts the right one is AltGr.
@@ -137,26 +142,62 @@
 +  }
 +}
 +
-+// The code of the key that gives this symbol with no modifier, in the layout
-+// that is active now, or -1.
-+static int code_for(xkb_keysym_t sym) {
++// The code of the key that gives this symbol in the layout that is active now,
++// or -1. *shift tells whether Shift must be held with it: a symbol on a level
++// that Shift alone reaches ("T", "plus" on many layouts). A key that gives the
++// symbol with no modifier is preferred. A symbol that needs any other modifier
++// has no code here.
++static int code_for(xkb_keysym_t sym, bool *shift) {
++  *shift = false;
 +  if (!keymap) return -1;
 +  xkb_layout_index_t layouts = xkb_keymap_num_layouts(keymap);
 +  xkb_layout_index_t layout = layouts > 1 ? kq_layout() : 0;
 +  if (layout >= layouts) layout = 0;
++  xkb_mod_index_t shift_index = xkb_keymap_mod_get_index(keymap, XKB_MOD_NAME_SHIFT);
++  xkb_mod_mask_t shift_mask =
++      shift_index == XKB_MOD_INVALID ? 0 : (xkb_mod_mask_t)1 << shift_index;
++  int shifted = -1;
 +  xkb_keycode_t last = xkb_keymap_max_keycode(keymap);
 +  for (xkb_keycode_t key = xkb_keymap_min_keycode(keymap); key <= last; key++) {
-+    const xkb_keysym_t *syms;
-+    if (xkb_keymap_key_get_syms_by_level(keymap, key, layout, 0, &syms) == 1 &&
-+        syms[0] == sym)
-+      return (int)key - 8;  // an xkb key code is the evdev code plus 8
++    xkb_level_index_t levels = xkb_keymap_num_levels_for_key(keymap, key, layout);
++    for (xkb_level_index_t level = 0; level < levels; level++) {
++      const xkb_keysym_t *syms;
++      if (xkb_keymap_key_get_syms_by_level(keymap, key, layout, level, &syms) != 1 ||
++          syms[0] != sym)
++        continue;
++      if (level == 0) return (int)key - 8;  // an xkb key code is the evdev code plus 8
++      if (!shift_mask || shifted > 0) continue;
++      xkb_mod_mask_t masks[16];
++      size_t n = xkb_keymap_key_get_mods_for_level(keymap, key, layout, level, masks,
++                                                   sizeof masks / sizeof *masks);
++      for (size_t i = 0; i < n; i++)
++        if (masks[i] == shift_mask) shifted = (int)key - 8;
++    }
 +  }
-+  return -1;
++  if (shifted > 0) *shift = true;
++  return shifted;
 +}
 +
 +// The keys this process holds down by code: they are released by code too.
-+static struct { xkb_keysym_t sym; int code; } held[16];
++// shift: the key came with a Shift of its own, released with it.
++static struct { xkb_keysym_t sym; int code; bool shift; } held[16];
 +static int held_modifiers;
++static int shift_borrowed;  // how many held keys came with a Shift of their own
++
++static void key_by_code(int code, bool press) {
++  org_kde_kwin_fake_input_keyboard_key(
++      fake, code,
++      press ? WL_KEYBOARD_KEY_STATE_PRESSED : WL_KEYBOARD_KEY_STATE_RELEASED);
++}
++
++// Whether a Shift given in a combination is held by code.
++static bool shift_held(void) {
++  for (size_t i = 0; i < sizeof held / sizeof *held; i++)
++    if (held[i].code &&
++        (held[i].sym == XKB_KEY_Shift_L || held[i].sym == XKB_KEY_Shift_R))
++      return true;
++  return false;
++}
 +
 +static bool send_key(xkb_keysym_t sym, bool press) {
 +  const int slots = (int)(sizeof held / sizeof *held);
@@ -168,23 +209,32 @@
 +  bool modifier = modifier_code(sym) >= 0;
 +  if (!press) {
 +    if (slot < 0) return send_keysym(sym, false);
-+    org_kde_kwin_fake_input_keyboard_key(fake, held[slot].code,
-+                                         WL_KEYBOARD_KEY_STATE_RELEASED);
++    key_by_code(held[slot].code, false);
++    bool own_shift = held[slot].shift;
 +    held[slot].code = 0;
++    held[slot].shift = false;
 +    if (modifier) held_modifiers--;
++    if (own_shift && --shift_borrowed == 0 && !shift_held())
++      key_by_code(KEY_LEFTSHIFT, false);
 +    flush();
 +    return true;
 +  }
 +  if (slot >= 0) return true;  // already down
 +  if (fake_version >= 4 && free_slot >= 0 && (modifier || held_modifiers > 0)) {
-+    int code = code_for(sym);
-+    if (code <= 0 && modifier) code = modifier_code(sym);
++    bool shift = false;
++    int code = code_for(sym, &shift);
++    if (modifier) {
++      shift = false;
++      if (code <= 0) code = modifier_code(sym);
++    }
 +    if (code > 0) {
++      bool own_shift = shift && !shift_held();
++      if (own_shift && shift_borrowed++ == 0) key_by_code(KEY_LEFTSHIFT, true);
 +      held[free_slot].sym = sym;
 +      held[free_slot].code = code;
++      held[free_slot].shift = own_shift;
 +      if (modifier) held_modifiers++;
-+      org_kde_kwin_fake_input_keyboard_key(fake, code,
-+                                           WL_KEYBOARD_KEY_STATE_PRESSED);
++      key_by_code(code, true);
 +      flush();
 +      return true;
 +    }
@@ -195,20 +245,43 @@
  // Parse "ctrl+shift+Tab" into keysyms. A literal "+" key is written "plus".
  static int parse_combo(const char *combo, xkb_keysym_t *out, int max) {
    char *copy = strdup(combo), *save = NULL;
-@@ -138,10 +297,10 @@
+@@ -136,12 +344,29 @@
+   xkb_keysym_t syms[8];
+   int n = parse_combo(combo, syms, 8);
    if (n <= 0) return false;
-   if (press)
-     for (int i = 0; i < n; i++)
+-  if (press)
+-    for (int i = 0; i < n; i++)
 -      if (!send_keysym(syms[i], true)) return false;
-+      if (!send_key(syms[i], true)) return false;
-   if (release)
-     for (int i = n - 1; i >= 0; i--)
+-  if (release)
+-    for (int i = n - 1; i >= 0; i--)
 -      if (!send_keysym(syms[i], false)) return false;
++  if (press) {
++    // With a modifier, every other key goes by code. A key the active layout
++    // does not have cannot follow, so nothing is sent at all.
++    bool modifiers = held_modifiers > 0;
++    for (int i = 0; i < n; i++)
++      if (modifier_code(syms[i]) >= 0) modifiers = true;
++    if (modifiers && fake_version >= 4 && keymap)
++      for (int i = 0; i < n; i++) {
++        bool shift;
++        if (modifier_code(syms[i]) < 0 && code_for(syms[i], &shift) <= 0) {
++          char name[64];
++          xkb_keysym_get_name(syms[i], name, sizeof name);
++          fprintf(stderr, "kwin-input: '%s' is not on the active keyboard layout, "
++                          "'%s' is not sent\n", name, combo);
++          return false;
++        }
++      }
++    for (int i = 0; i < n; i++)
++      if (!send_key(syms[i], true)) return false;
++  }
++  if (release)
++    for (int i = n - 1; i >= 0; i--)
 +      if (!send_key(syms[i], false)) return false;
    return true;
  }
  
-@@ -348,6 +507,10 @@
+@@ -348,6 +573,10 @@
      return 1;
    }
    org_kde_kwin_fake_input_authenticate(fake, "kwin-input", "Send keyboard and mouse input");
