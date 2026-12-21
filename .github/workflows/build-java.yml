@@ -1,0 +1,68 @@
+name: Build Java release artifacts
+
+on:
+  workflow_call:
+    outputs:
+      version:
+        description: Stable version from the project POM
+        value: ${{ jobs.build.outputs.version }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Read the stable library version
+        id: version
+        run: |
+          version=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a stable X.Y.Z version in pom.xml"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch and verify the release used by KdeRobot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          helper=$(awk -F'"' '/public static final String HELPER_VERSION =/ {print $2}' src/main/java/org/oculix/wayland/robot/KdeRobot.java)
+          test -n "$helper"
+          dest=src/main/resources/META-INF/wayland-robot-java/kwin-input
+          mkdir -p "$dest"
+          gh release download "kwin-input-$helper" --dir "$dest"
+          cd "$dest"
+          sha256sum -c SHA256SUMS
+          sha256sum "kwin-input_${helper}_amd64.deb" "kwin-input-$helper-1.fc43.x86_64.rpm" \
+            "kwin-input-$helper-source.tar.gz" "kwin-input-$helper-LICENSE.txt" SHA256SUMS > "$RUNNER_TEMP/helper.sha256"
+
+      - name: Test and verify both jars
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mvn -B -ntp verify
+          for jar in "wayland-robot-java-$VERSION.jar" "wayland-robot-java-$VERSION-cli.jar"; do
+            unzip -q "target/$jar" 'META-INF/wayland-robot-java/kwin-input/*' -d "$RUNNER_TEMP/$jar"
+            (cd "$RUNNER_TEMP/$jar/META-INF/wayland-robot-java/kwin-input" && sha256sum -c "$RUNNER_TEMP/helper.sha256")
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: java-release
+          if-no-files-found: error
+          path: |
+            target/wayland-robot-java-${{ steps.version.outputs.version }}.jar
+            target/wayland-robot-java-${{ steps.version.outputs.version }}-cli.jar
