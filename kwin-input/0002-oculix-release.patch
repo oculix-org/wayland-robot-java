@@ -1,15 +1,17 @@
 --- a/README.md
 +++ b/README.md
-@@ -1,5 +1,13 @@
+@@ -1,5 +1,15 @@
  # kwin-input
  
-+> **Modified copy, version 1.0.0+oculix1.** This is kwin-input 1.0.0 by Sam Gilbert
-+> with one change made by the OculiX project on 2026-12-11: a modifier key, and any
-+> key pressed while a modifier is held, is sent by key code instead of by key symbol,
-+> so that shortcuts such as Ctrl+A work on KWin 6.6 and older. The files changed are
-+> `kwin-input.c`, `kwin-query.c` and `kwin-query.h`. The original is at
-+> <https://github.com/SamuelCGilbert/kwin-input>; this copy is published at
-+> <https://github.com/oculix-org/wayland-robot-java/releases>.
++> **Modified copy, version 1.0.0+oculix1.** The OculiX project modified
++> [Sam Gilbert's kwin-input 1.0.0](https://github.com/SamuelCGilbert/kwin-input)
++> on 11 and 20 December 2026. Modified files include `kwin-input.c`,
++> `kwin-query.c`, `kwin-query.h`, this README and the package metadata.
++> Shortcuts use key codes from the active layout. The helper supplies Shift
++> for symbols that need it. With a keymap and key-code support, it rejects a
++> shortcut before pressing any keys if a symbol cannot be mapped with
++> either no modifier or Shift alone.
++> [Source and packages](https://github.com/oculix-org/wayland-robot-java/releases)
 +
  Send keyboard and mouse input and take screenshots on KDE Plasma (Wayland),
  from the command line or from another program. It needs no root and no uinput.
@@ -19,15 +21,15 @@
 @@ -1,3 +1,15 @@
 +kwin-input (1.0.0+oculix1) noble; urgency=medium
 +
-+  * Not the author's package: kwin-input 1.0.0 rebuilt by the OculiX project
-+    with one change.
-+  * Keyboard shortcuts on KWin 6.6 and older. KWin up to 6.6 resets the
-+    modifiers each time a key is sent by symbol, so "key ctrl+a" typed an "a".
-+    A modifier key, and any key pressed while a modifier is held, is now sent
-+    by key code, found in the compositor's keymap for the active layout.
-+    Changed files: kwin-input.c, kwin-query.c, kwin-query.h.
++  * Build the OculiX variant of Sam Gilbert's kwin-input 1.0.0.
++  * Use key codes from the active layout for shortcuts so KWin retains
++    modifiers across key presses.
++  * Supply and release Shift for symbols that require it.
++  * Check the entire shortcut before sending it. Reject unmappable keys
++    before pressing Ctrl so it cannot get stuck in this case.
++  * Changed sources: kwin-input.c, kwin-query.c, kwin-query.h.
 +
-+ -- OculiX project <contact@oculix.org>  Fri, 11 Dec 2026 23:45:00 +0100
++ -- OculiX project <contact@oculix.org>  Mon, 21 Dec 2026 02:00:00 +0100
 +
  kwin-input (1.0.0) noble; urgency=medium
  
@@ -45,10 +47,10 @@
  %{_datadir}/applications/kwin-input.desktop
  
  %changelog
-+* Fri Dec 11 2026 OculiX project <contact@oculix.org> - 1.0.0+oculix1-1
-+- Not the author's package: 1.0.0 rebuilt by the OculiX project with one change
-+- Keyboard shortcuts on KWin 6.6 and older: a modifier key, and any key pressed
-+  while a modifier is held, is sent by key code instead of by key symbol
++* Mon Dec 21 2026 OculiX project <contact@oculix.org> - 1.0.0+oculix1-1
++- Build the OculiX variant of Sam Gilbert's kwin-input 1.0.0
++- Use active-layout key codes and handle Shift in shortcuts
++- Reject unmappable shortcuts before pressing any keys
 +
  * Tue Nov 17 2026 Sam Gilbert <86975269+SamuelCGilbert@users.noreply.github.com> - 1.0.0-1
  - First package
